@@ -1,0 +1,19 @@
+## Cocoapods (preferred)
+Follow the [Cocoapods: Getting started guide](https://guides.cocoapods.org/using/getting-started.html) and [Cocoapods: Using Cocoapods guide](https://guides.cocoapods.org/using/using-cocoapods.html) if you've never used Cocoapods before.
+
+Add the TradeIt spec repo as a source and the Ticket SDK pod as a dependency of the project target:
+
+```ruby
+source 'https://github.com/tradingticket/SpecRepo'
+
+target 'YourProjectTargetName' do
+  use_frameworks!
+  pod 'TradeItIosTicketSDK2', '~> 1.0.6'
+end
+```
+
+## Carthage
+To integrate the Trade.it SDK into your Xcode project using [Carthage](https://github.com/Carthage/Carthage), specify it in your Cartfile:
+```
+github "tradingticket/TradeItIosTicketSDK2" ~> 1.0.6
+```
