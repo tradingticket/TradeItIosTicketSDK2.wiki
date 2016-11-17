@@ -25,7 +25,7 @@ Authenticating a linked broker creates a temporary session (~15 minutes) with th
 ```swift
 linkedBroker.authenticateIfNeeded(
     onSuccess: {},
-    onSecurityQuestion: { (securityQuestion, answerSecurityQuestion: (String) -> Void, cancelQuestion: () -> Void) in
+    onSecurityQuestion: { securityQuestion, answerSecurityQuestion, cancelQuestion in
         // Manually prompt the user for an answer and then submit it to finish authenticating
         answerSecurityQuestion("answer")
 
@@ -49,11 +49,11 @@ TradeItLauncher.linkedBrokerManager.authenticateAll(onSecurityQuestion: { securi
     answerSecurityQuestion(/* answer from user */)
     
     // OR use the provided alert manager
-        self.alertManager.promptUserToAnswerSecurityQuestion(
-            securityQuestion,
-            onViewController: self,
-            onAnswerSecurityQuestion: answerSecurityQuestion,
-            onCancelSecurityQuestion: cancelQuestion)
+    self.alertManager.promptUserToAnswerSecurityQuestion(
+        securityQuestion,
+        onViewController: self,
+        onAnswerSecurityQuestion: answerSecurityQuestion,
+        onCancelSecurityQuestion: cancelQuestion)
 }, onFinished: {
     // Brokers that did not successfully authenticate will have the TradeItErrorResult error property set: linkedBroker.error?
     print("\(TradeItLauncher.linkedBrokerManager.linkedBrokers.map { $0.error == nil }.count) brokers authenticated.")
