@@ -1,0 +1,107 @@
+Deep integration refers to using the SDK as a programmatic workflow upon which you can build your own workflow and screens or use the raw data in your app.
+
+### Error handling
+Any methods which have an error/failure callback will return a `TradeItErrorResult` object that has an error code `errorCode` enum property.  These codes, and how to handle them, are detailed here: https://www.trade.it/documentation/api#ErrorHandling
+
+### Linking a user's broker login
+```swift
+let authInfo = TradeItAuthenticationInfo(
+    id: "dummy",
+    andPassword: "pass",
+    andBroker: "dummy"
+)
+
+TradeItLauncher.linkedBrokerManager.linkBroker(
+    authInfo: authInfo,
+    onSuccess: { linkedBroker in }
+    onFailure: { errorResult in
+        print(errorResult)
+    }
+)
+```
+
+### Authenticating a linked broker
+Authenticating a linked broker creates a temporary session (~15 minutes) with the broker that allows for all other actions to be taken, such as trading and retrieving portfolio information.
+```swift
+linkedBroker.authenticateIfNeeded(
+    onSuccess: {},
+    onSecurityQuestion: { (securityQuestion, answerSecurityQuestion: (String) -> Void, cancelQuestion: () -> Void) in
+        // Manually prompt the user for an answer and then submit it to finish authenticating
+        answerSecurityQuestion("answer")
+
+        // OR use the provided alert manager
+        self.alertManager.promptUserToAnswerSecurityQuestion(
+            securityQuestion,
+            onViewController: self,
+            onAnswerSecurityQuestion: answerSecurityQuestion,
+            onCancelSecurityQuestion: cancelQuestion)
+    }, onFailure: { (errorResult) in
+        // handle error
+})
+```
+
+### Authenticating all accounts
+This can be used when the app starts up and none of the linked brokers have a valid session yet.  NOTE: This method does not have a callback for authentication errors.  If a linked broker could not be authenticated, the `linkedBroker.error` property will be set.
+
+```swift
+TradeItLauncher.linkedBrokerManager.authenticateAll(onSecurityQuestion: { securityQuestion, answerSecurityQuestion in
+    // Manually prompt the user for an answer and then submit it to finish authenticating
+    answerSecurityQuestion(/* answer from user */)
+    
+    // OR use the provided alert manager
+        self.alertManager.promptUserToAnswerSecurityQuestion(
+            securityQuestion,
+            onViewController: self,
+            onAnswerSecurityQuestion: answerSecurityQuestion,
+            onCancelSecurityQuestion: cancelQuestion)
+}, onFinished: {
+    // Brokers that did not successfully authenticate will have the TradeItErrorResult error property set: linkedBroker.error?
+    print("\(TradeItLauncher.linkedBrokerManager.linkedBrokers.map { $0.error == nil }.count) brokers authenticated.")
+})
+```
+
+### Fetching portfolio and account data
+
+```swift
+// Account balances - given an authenticated broker account
+linkedBrokerAccount.getAccountOverview(onSuccess: {
+    print(linkedBrokerAccount.balance)
+}, onFailure: { errorResult in
+    print(errorResult)
+})
+
+// Account positions - given an authenticated broker account
+linkedBrokerAccount.getPositions(onSuccess: { positions in
+    print(positions.map({ position in
+        return position.position
+    }))
+}, onFailure: { errorResult in
+    print(errorResult)
+})
+```
+
+### Trading
+
+```swift
+// Trading - given an authenticated broker account
+let order = TradeItOrder()
+order.linkedBrokerAccount = linkedBrokerAccount
+order.symbol = "CMG"
+order.action = .buy
+order.type = .limit
+order.expiration = .goodUntilCanceled
+quantity = 100.0
+limitPrice = 395.65
+
+order.preview(onSuccess: { previewOrder, placeOrderCallback in
+    // Display previewOrder contents to user for review
+    // When the user confirms, call the placeOrderCallback to place the trade
+    placeOrderCallback({ result in
+        // Display result contents to the user
+    }, { errorResult in
+        // Display errorResult contents to user
+    })
+}, onFailure: { errorResult in
+    // Display errorResult contents to user
+})
+```
