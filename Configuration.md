@@ -36,7 +36,7 @@ Depending on the username you choose (password will always be "pass"), you can e
 
 Any other credentials will fail to authenticate.
 
-When username is dummy, dummyMultiple or dummySecurity:
+### Testing Order errors
 
 | Order Size           | Returns                                                |
 | -------------        | -------------                                          |
