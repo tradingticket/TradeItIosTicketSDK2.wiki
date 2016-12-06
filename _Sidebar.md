@@ -1,13 +1,8 @@
-[[Home]]
-[[Installation]]
-[[]]
-[[]]
-[[]]
-
-[[Home]]
-Deep Integration
-Installation
-Launching pre built UI
-Linking a broker with OAuth
-Usage
-User Action Tracking
+[[Home]]  
+[[Installation]]  
+[[Usage]]  
+[[Linking a broker with OAuth]]  
+[[Launching pre built UI]]  
+[[Deep Integration]]  
+[[Testing]]  
+[[User Action Tracking]]
