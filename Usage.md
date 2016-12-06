@@ -19,5 +19,3 @@ Whenever a user links their broker, the SDK will automatically save the link (in
 | ------------- | ----------                |
 | Sandbox       | `TradeItEmsTestEnv`       |
 | Production    | `TradeItEmsProductionEnv` |
-
-x
