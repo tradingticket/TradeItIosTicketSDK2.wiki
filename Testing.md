@@ -1,5 +1,3 @@
-# Testing
-
 ### Dummy broker account
 
 In the Sandbox environment there is a Dummy broker available to perform tests without connecting a live broker account. All of the API interactions are stateless and return fake data. To login, select the Dummy broker and use the credentials:
@@ -28,4 +26,4 @@ Any other credentials will fail to authenticate.
 
 ### Live broker accounts
 
-Be aware that our Sandbox environment points to live broker environments. Connecting a live broker account while pointing at our Sandbox will perform real trade requests to brokers.
+Be aware that our Sandbox environment points to live broker environments. Connecting a live non-dummy broker account while pointing at our Sandbox will perform real trade requests to brokers.
