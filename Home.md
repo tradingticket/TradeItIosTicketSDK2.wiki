@@ -4,9 +4,14 @@
 
 ### Getting Started
 
-1. [Installation](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Installation)
-1. [Configuration](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Configuration)
-1. [Launching pre-built UI](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Launching-pre-built-UI)
+1. [[Installation]]
+1. [[Usage]]
+1. [[Linking a broker with OAuth]]
+1. [[Launching pre built UI]]
+1. [[Deep Integration]]
+1. [[Testing]]
+1. [[User Action Tracking]]
+
 
 ### Example App
 
