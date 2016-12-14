@@ -1,9 +1,7 @@
-### Initializing the TradeItLauncher
-To use the SDK, first instantiate the `TradeItLauncher`:
+### Configure the SDK
 ```swift
-let launcher = TradeItLauncher(apiKey: API_KEY, environment: TradeItEmsTestEnv)
+TradeItSDK.configure(apiKey: API_KEY, environment: TradeItEmsTestEnv)
 ```
-It serves as the global managing object for the SDK.
 
 ### Using the SDK
 There are two ways to use the TradeIt SDK:
