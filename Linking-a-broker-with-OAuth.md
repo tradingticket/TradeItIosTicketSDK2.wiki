@@ -1,8 +1,8 @@
 # Launching OAuth
-After [initializing](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Usage#initializing-the-tradeitlauncher) `TradeItLauncher`, use the `linkedBrokerManager` instance to get the URL for the OAUth login popup.  On success, launch the resulting URL in the system browser or a webview and the user will be presented with an OAuth login page.  The `deepLinkCallback` (see [below](#deep-linking)) will be used to pass the OAuthVerifier token back into the app.
+After [initializing](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Usage) `TradeItSDK`, use the `linkedBrokerManager` instance to get the URL for the OAuth login popup.  On success, launch the resulting URL in the system browser or a webview and the user will be presented with an OAuth login page.  The `deepLinkCallback` (see [below](#deep-linking)) will be used to pass the OAuthVerifier token back into the app.
 
 ```swift
-TradeItLauncher.linkedBrokerManager.getOAuthLoginPopupUrl(
+TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
     withBroker: "dummy",
     deepLinkCallback: "tradeItExampleApp://completeOAuth",
     onSuccess: { url in
@@ -35,7 +35,7 @@ func application(_ application: UIApplication,
         urlComponents.path == "whatever/your/path/is",
         let queryItems = urlComponents.queryItems,
         let oAuthVerifier = queryItems.filter({ $0.name == "oAuthVerifier" }).first?.value {
-            TradeItLauncher.linkedBrokerManager.completeOAuthBrokerLinking(
+            TradeItSDK.linkedBrokerManager.completeOAuthBrokerLinking(
                 withOAuthVerifier: oAuthVerifier,
                 onSuccess: { linkedBroker in 
                     // Handle success
