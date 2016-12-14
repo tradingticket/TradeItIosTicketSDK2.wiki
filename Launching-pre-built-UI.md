@@ -3,18 +3,18 @@ If the user has no previously linked brokers, launching any of the pre-built scr
 ### Launch Portfolio
 By default the first valid account is preselected.
 ```swift
-launcher.launchPortfolio(fromViewController: self)
+TradeItSDK.launcher.launchPortfolio(fromViewController: self)
 ```
 ### Launch Portfolio with a specific account pre-selected
 ```swift
-let linkedBroker = launcher.linkedBrokerManager.linkedBrokers.first
+let linkedBroker = TradeItSDK.linkedBrokerManager.linkedBrokers.first
 let account = linkedBroker.accounts.first
 
-launcher.launchPortfolio(fromViewController: self, forLinkedBrokerAccount: account)
+TradeItSDK.launcher.launchPortfolio(fromViewController: self, forLinkedBrokerAccount: account)
 ```
 ### Launch Trading
 ```swift
-launcher.launchTrading(fromViewController: self)
+TradeItSDK.launcher.launchTrading(fromViewController: self)
 ```
 ### Launch Trading with a pre-configured order
 If a `TradeItOrder` is passed when launching trading, the trading ticket screen inputs will be prepopulated from the provided order.
@@ -24,15 +24,15 @@ order.symbol = "SYMB"
 order.quantity = 100
 order.action = .buyToCover
 order.expiration = .goodForDay
-launcher.launchTrading(fromViewController: self, withOrder: order)
+TradeItSDK.launcher.launchTrading(fromViewController: self, withOrder: order)
 ```
 ### Launch Account Management
 ```swift
-launcher.launchAccountManagement(fromViewController: self)
+TradeItSDK.launcher.launchAccountManagement(fromViewController: self)
 ```
 ### Launch Account Linking
 ```swift
-launcher.launchBrokerLinking(fromViewController: self, onLinked: { linkedBroker in
+TradeItSDK.launcher.launchBrokerLinking(fromViewController: self, onLinked: { linkedBroker in
     print("Newly linked broker: \(linkedBroker)")
 }, onFlowAborted: {
     print("User aborted linking")
