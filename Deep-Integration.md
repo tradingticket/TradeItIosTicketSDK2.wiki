@@ -11,7 +11,7 @@ let authInfo = TradeItAuthenticationInfo(
     andBroker: "dummy"
 )
 
-TradeItLauncher.linkedBrokerManager.linkBroker(
+TradeItSDK.linkedBrokerManager.linkBroker(
     authInfo: authInfo,
     onSuccess: { linkedBroker in }
     onFailure: { errorResult in
@@ -44,7 +44,7 @@ linkedBroker.authenticateIfNeeded(
 This can be used when the app starts up and none of the linked brokers have a valid session yet.  NOTE: This method does not have a callback for authentication errors.  If a linked broker could not be authenticated, the `linkedBroker.error` property will be set.
 
 ```swift
-TradeItLauncher.linkedBrokerManager.authenticateAll(onSecurityQuestion: { securityQuestion, answerSecurityQuestion in
+TradeItSDK.linkedBrokerManager.authenticateAll(onSecurityQuestion: { securityQuestion, answerSecurityQuestion in
     // Manually prompt the user for an answer and then submit it to finish authenticating
     answerSecurityQuestion(/* answer from user */)
     
