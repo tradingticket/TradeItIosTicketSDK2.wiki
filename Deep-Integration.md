@@ -56,7 +56,7 @@ TradeItSDK.linkedBrokerManager.authenticateAll(onSecurityQuestion: { securityQue
         onCancelSecurityQuestion: cancelQuestion)
 }, onFinished: {
     // Brokers that did not successfully authenticate will have the TradeItErrorResult error property set: linkedBroker.error?
-    print("\(TradeItLauncher.linkedBrokerManager.linkedBrokers.map { $0.error == nil }.count) brokers authenticated.")
+    print("\(TradeItSDK.linkedBrokerManager.linkedBrokers.map { $0.error == nil }.count) brokers authenticated.")
 })
 ```
 
