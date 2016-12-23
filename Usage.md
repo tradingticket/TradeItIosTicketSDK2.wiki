@@ -10,7 +10,7 @@ There are two ways to use the TradeIt SDK:
 - The SDK also includes a set of classes that allow developers to build custom screens and UI workflows for "deep integration" with the TradeIt API trading workflow and users' portfolio data. See [[Deep Integration]].
 
 ### Linked Broker Persistence
-Linked brokers (and the associated trading account info) are persisted on the device so that users only need to link their broker with your app once.  The linked brokers will be reloaded when your app is relaunched and the `TradeItSDK` is reinstantiated. Persistence is implemented using the secure iOS keychain.
+Linked brokers (and the associated trading account info) are persisted on the device between uses of your app so that users only need to link their broker with your app once.  The linked brokers will be reloaded when your app is relaunched and the `TradeItSDK` is reinstantiated with the call to `TradeItSDK.configure()`. Persistence is implemented using the secure iOS keychain.
 
 ### Environments
 
