@@ -1,4 +1,5 @@
 ### Configure the SDK
+This must occur before using any functionality of the SDK.  If it is not called first, subsequent calls will cause the app to terminate!
 ```swift
 TradeItSDK.configure(apiKey: API_KEY, environment: TradeItEmsTestEnv)
 ```
