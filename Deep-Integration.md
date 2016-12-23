@@ -107,7 +107,9 @@ order.preview(onSuccess: { previewOrder, placeOrderCallback in
 ```
 
 ### Manual Initialization
-After configuring the SDK using `TradeItSDK.configure()` it is possible to manually initialize linked brokers and the associated accounts if they have been persisted elsewhere.
+The SDK automatically [[persists linked brokers|Usage#linked-broker-persistence]] on the device between usages of your app.
+
+However, it is also possible to manually initialize linked brokers and the associated accounts if the data has been persisted elsewhere. The SDK loads persisted linked brokers when it is configured so make sure any manual intervention is done after configuring the SDK via the call to `TradeItSDK.configure()`.
 
 If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the cache:
 ```swift
