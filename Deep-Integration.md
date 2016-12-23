@@ -105,3 +105,36 @@ order.preview(onSuccess: { previewOrder, placeOrderCallback in
     // Display errorResult contents to user
 })
 ```
+
+### Manual Initialization
+After configuring the SDK using `TradeItSDK.configure()` it is possible to manually initialize linked brokers and the associated accounts if they have been persisted elsewhere.
+
+If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the cache:
+```swift
+TradeItSDK.linkedBrokerManager.linkedBrokers = []
+```
+
+Adding linked brokers/accounts from persisted data:
+```swift
+TradeItSDK.linkedBrokerManager.linkBroker(
+    userId: "userId",
+    userToken: "userToken",
+    broker: "broker",
+    onSuccess: { linkedBroker in
+        // Add accounts for linked broker
+        linkedBroker.accounts.append(
+            TradeItLinkedBrokerAccount.init(
+                linkedBroker: linkedBroker,
+                accountName: "accountName",
+                accountNumber: "accountNumber",
+                balance: nil, // balance info can be set here as an instance of TradeItAccountOverview
+                fxBalance: nil,
+                positions: [] // positions can be set here as a list of TradeItPortfolioPosition instances
+            )
+        )
+    },
+    onFailure: { errorResult in
+        // handle failure
+    }
+)
+```
