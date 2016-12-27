@@ -111,6 +111,33 @@ The SDK automatically [[persists linked brokers|Usage#linked-broker-persistence]
 
 However, it is also possible to manually initialize linked brokers and the associated accounts if the data has been persisted elsewhere. The SDK loads persisted linked brokers when it is configured so make sure any manual intervention is done after configuring the SDK via the call to `TradeItSDK.configure()`.
 
+First, capture the necessary data when a new broker is linked:
+```Swift
+class MyViewController: UIViewController, TradeItAuthenticationDelegate {
+    override func viewDidLoad() {
+        TradeItSDK.linkedBrokerManager.authenticationDelegate = self
+    }
+
+    func didLink(linkedBroker: TradeItLinkedBroker, userId: String, userToken: String) {
+        linkedBroker.authenticate(
+            onSuccess: {
+                // Persist the following data:
+                //     userId
+                //     userToken
+                //     linkedBroker.brokerName
+                //     linkedBroker.accounts.map { return ($0.accountNumber, $0.accountName) }
+            },
+            onSecurityQuestion: { (securityQuestion, answerSecurityQuestion, cancel) in
+                // handle security question
+            },
+            onFailure: { errorResult in
+                // handle failure
+            }
+        )
+    }
+}
+```
+
 If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the cache:
 ```swift
 TradeItSDK.linkedBrokerManager.linkedBrokers = []
