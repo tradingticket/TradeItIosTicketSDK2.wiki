@@ -147,6 +147,9 @@ class MyViewController: UIViewController, TradeItAuthenticationDelegate {
     }
 }
 ```
+
+If you want you can also fetch and store account balances and positions after you authenticate.
+
 Then, later when the app is relaunched, you can sync/load from the remotely persisted data. The SDK loads locally persisted linked brokers from the device when it is configured so make sure any manual intervention is done *after* configuring the SDK via the call to `TradeItSDK.configure()`.
 
 If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the local cache:
