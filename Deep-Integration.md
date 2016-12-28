@@ -4,8 +4,15 @@ Deep integration refers to using the SDK as a programmatic workflow upon which y
 Any methods which have an error/failure callback will return a `TradeItErrorResult` object that has an error code `errorCode` enum property.  These codes, and how to handle them, are detailed here: https://www.trade.it/documentation/api#ErrorHandling
 
 ### Getting the list of available brokers
+The list of brokers available for use in your app is determined by your API key, and can also change due to intermittent service interruptions so it is important to retrieve a fresh list of available brokers when presenting the choice to users.
 ```swift
-
+TradeItSDK.linkedBrokerManager.getAvailableBrokers(
+    onSuccess: { availableBrokers in
+        // availableBrokers is a list of TradeItBroker objects
+        let firstBroker = availableBrokers.first
+        firstBroker?.brokerShortName // Use this string to indicate choice of broker to the SDK/API when linking or requesting the OAuth URL
+        firstBroker?.brokerLongName // Use this string to display in the UI
+    }
 ```
 
 ### Linking a user's broker login
