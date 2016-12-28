@@ -3,6 +3,11 @@ Deep integration refers to using the SDK as a programmatic workflow upon which y
 ### Error handling
 Any methods which have an error/failure callback will return a `TradeItErrorResult` object that has an error code `errorCode` enum property.  These codes, and how to handle them, are detailed here: https://www.trade.it/documentation/api#ErrorHandling
 
+### Getting the list of available brokers
+```swift
+
+```
+
 ### Linking a user's broker login
 ```swift
 let authInfo = TradeItAuthenticationInfo(
@@ -111,7 +116,7 @@ The SDK automatically [[persists linked brokers|Usage#linked-broker-persistence]
 
 However, it is also possible to manually initialize linked brokers and the associated accounts if the data has been persisted elsewhere. The SDK loads persisted linked brokers when it is configured so make sure any manual intervention is done after configuring the SDK via the call to `TradeItSDK.configure()`.
 
-First, capture the necessary data when a new broker is linked:
+First, capture and persist the necessary data when a new broker is linked:
 ```Swift
 class MyViewController: UIViewController, TradeItAuthenticationDelegate {
     override func viewDidLoad() {
@@ -137,7 +142,7 @@ class MyViewController: UIViewController, TradeItAuthenticationDelegate {
     }
 }
 ```
-
+Then, later when the app is relaunched and you want to sync/, 
 If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the cache:
 ```swift
 TradeItSDK.linkedBrokerManager.linkedBrokers = []
