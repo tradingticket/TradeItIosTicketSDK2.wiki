@@ -8,10 +8,10 @@ The list of brokers available for use in your app is determined by your API key,
 ```swift
 TradeItSDK.linkedBrokerManager.getAvailableBrokers(
     onSuccess: { availableBrokers in
-        // availableBrokers is a list of TradeItBroker objects
-        let firstBroker = availableBrokers.first
-        firstBroker?.brokerShortName // Use this string to indicate choice of broker to the SDK/API when linking or requesting the OAuth URL
-        firstBroker?.brokerLongName // Use this string to display in the UI
+        if let firstBroker = availableBrokers.first {
+            firstBroker.brokerShortName // Use this string to indicate choice of broker to the SDK/API when linking or requesting the OAuth URL
+            firstBroker.brokerLongName // Use this string to display in the UI
+        }
     }
 ```
 
