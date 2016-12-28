@@ -119,7 +119,7 @@ order.preview(onSuccess: { previewOrder, placeOrderCallback in
 ```
 
 ### Manual Initialization
-The SDK automatically [[persists linked brokers|Usage#linked-broker-persistence]] on the device between usages of your app. However, it is also possible to manually initialize linked brokers and the associated accounts if the data has been persisted elsewhere. This can be used to sync a user's linked accounts between instances of the app on other devices/platforms without the user having to relink.
+The SDK automatically [[persists linked brokers|Usage#linked-broker-persistence]] locally on the device between usages of your app. However, it is also possible to manually initialize linked brokers and the associated accounts if you have persisted the data elsewhere remotely. This can be used to sync a user's linked accounts between instances of the app on other devices/platforms without the user having to relink.
 
 First, capture and persist the necessary data when a new broker is linked:
 ```Swift
@@ -131,7 +131,7 @@ class MyViewController: UIViewController, TradeItAuthenticationDelegate {
     func didLink(linkedBroker: TradeItLinkedBroker, userId: String, userToken: String) {
         linkedBroker.authenticate(
             onSuccess: {
-                // Persist the following data:
+                // Remotely persist the following data:
                 //     userId
                 //     userToken
                 //     linkedBroker.brokerName
@@ -147,18 +147,20 @@ class MyViewController: UIViewController, TradeItAuthenticationDelegate {
     }
 }
 ```
-Then, later when the app is relaunched, you can sync/load from the persisted data. The SDK loads locally persisted linked brokers from the device when it is configured so make sure any manual intervention is done *after* configuring the SDK via the call to `TradeItSDK.configure()`.
+Then, later when the app is relaunched, you can sync/load from the remotely persisted data. The SDK loads locally persisted linked brokers from the device when it is configured so make sure any manual intervention is done *after* configuring the SDK via the call to `TradeItSDK.configure()`.
 
-If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the cache (if you are syncing you can skip this step):
+If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the local cache:
 ```swift
 TradeItSDK.linkedBrokerManager.linkedBrokers = []
 ```
 
-Adding linked brokers/accounts from persisted data:
+If you are syncing or adding new brokers, then you will need to iterate through the list and figure out which linked brokers or accounts are "new" and only add those (or remove them if they have been unlinked remotely).
+
+Adding linked brokers/accounts from remotely persisted data:
 ```swift
 TradeItSDK.linkedBrokerManager.linkBroker(
-    userId: "userId",
-    userToken: "userToken",
+    userId: "userId", // persisted data
+    userToken: "userToken", // persisted data
     broker: "broker",
     onSuccess: { linkedBroker in
         // Add accounts for linked broker
