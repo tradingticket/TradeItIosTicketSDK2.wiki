@@ -123,9 +123,9 @@ The SDK automatically [[persists linked brokers|Usage#linked-broker-persistence]
 
 First, capture and persist the necessary data when a new broker is linked:
 ```Swift
-class MyViewController: UIViewController, TradeItAuthenticationDelegate {
+class MyViewController: UIViewController, TradeItOAuthDelegate {
     override func viewDidLoad() {
-        TradeItSDK.linkedBrokerManager.authenticationDelegate = self
+        TradeItSDK.linkedBrokerManager.oAuthDelegate = self
     }
 
     func didLink(linkedBroker: TradeItLinkedBroker, userId: String, userToken: String) {
