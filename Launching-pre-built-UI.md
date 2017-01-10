@@ -64,11 +64,11 @@ theme.alternativeBackgroundColor // background color used on the portfolio scree
 theme.tableHeaderBackgroundColor // table header background color
 theme.tableHeaderTextColor = // table header text color
 
-theme.interactivePrimaryColor // standard background color for buttons and other interactive items
-theme.interactiveSecondaryColor // standard text color for buttons and other interactive items
+theme.interactivePrimaryColor // standard background color for buttons
+theme.interactiveSecondaryColor // standard text color for buttons
 
-theme.warningPrimaryColor // warning background color for buttons and other interactive items
-theme.warningSecondaryColor // warning text color for buttons and other interactive items 
+theme.warningPrimaryColor // warning background color for buttons
+theme.warningSecondaryColor // warning text color for buttons
 
 theme.inputFrameColor // color used to frame input elements like UITextField
 ```
