@@ -40,9 +40,12 @@ TradeItSDK.launcher.launchBrokerLinking(fromViewController: self, onLinked: { li
 ```
 
 ### Themes
-The SDK supports color themes that lets you have some basic style control over the TradeIt screens so that the user doesn't have a jarring experience switching between your app screens and the TradeIt screens.
+In order to visually integrate the TradeIt screens in to your app, you can create a `TradeItTheme` object.
 
-The SDK includes a light and dark theme which you can further modify as needed.
+The SDK includes a light and dark theme which you can modify as needed.
+
+![light theme](https://raw.githubusercontent.com/tradingticket/sample_ads/master/light_theme.png)
+![dark theme](https://raw.githubusercontent.com/tradingticket/sample_ads/master/dark_theme.png)
 
 ```swift
 // Set light theme
@@ -52,7 +55,7 @@ TradeItSDK.theme = TradeItTheme.light()
 TradeItSDK.theme = TradeItTheme.dark()
 ```
 
-Customising a `TradeItTheme` object will let you better integrate it with your existing design.
+The `TradeItTheme` object has the following properties to let you customise further.
 
 ```swift
 theme.textColor // standard text color
