@@ -62,7 +62,7 @@ theme.backgroundColor // background color used on most screens including trading
 theme.alternativeBackgroundColor // background color used on the portfolio screen
 
 theme.tableHeaderBackgroundColor // table header background color
-theme.tableHeaderTextColor = // table header text color
+theme.tableHeaderTextColor // table header text color
 
 theme.interactivePrimaryColor // standard background color for buttons
 theme.interactiveSecondaryColor // standard text color for buttons
