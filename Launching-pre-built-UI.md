@@ -58,6 +58,8 @@ TradeItSDK.theme = TradeItTheme.dark()
 The `TradeItTheme` object has the following properties to let you customise further.
 
 ```swift
+let theme = TradeItTheme()
+
 theme.textColor // standard text color
 theme.warningTextColor // warning text color
 
@@ -74,4 +76,6 @@ theme.warningPrimaryColor // warning background color for buttons
 theme.warningSecondaryColor // warning text color for buttons
 
 theme.inputFrameColor // color used to frame input elements like UITextField
+
+TradeItSDK.theme = theme
 ```
