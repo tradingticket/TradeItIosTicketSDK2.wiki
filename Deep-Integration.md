@@ -17,8 +17,9 @@ TradeItSDK.linkedBrokerManager.getAvailableBrokers(
 ```
 
 ### Linking a user's broker login
-This should be done using OAuth. See [[Linking a broker with OAuth|Linking-a-broker-with-OAuth]]
 Linked broker logins are persisted between app launches. See [[linked broker persistence|Usage#linked-broker-persistence]] for more details.
+
+Linking should now be done using OAuth. See [[Linking a broker with OAuth|Linking-a-broker-with-OAuth]].
 
 The following is deprecated and will eventually stop working:
 ```swift
