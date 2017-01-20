@@ -1,4 +1,5 @@
-Deep integration refers to using the SDK as a programmatic workflow upon which you can build your own workflow and screens or use the raw data in your app.
+### Overview
+Deep integration refers to using the SDK as a programmatic workflow upon which you can build your own workflow and screens or use the raw data in your app. Programmatic use of the SDK revolves around the `TradeItSDK.linkedBrokerManager` which can be used to link/relink/unlink a user's broker logins. It holds the list of linked brokers in `TradeItSDK.linkedBrokerManager.linkedBrokers`. Each of these `TradeItLinkedBroker` can be used to authenticate an active session with the broker. Once this has been done, the list of trading accounts associated with the linked broker are stored in `linkedBroker.accounts`. Each of these `TradeItLinkedBrokerAccount` objects can be used to trade and retrieve balances and positions. See below for further details and explicit code examples.
 
 ### Error handling
 Any methods which have an error/failure callback will return a `TradeItErrorResult` object that has an error code `errorCode` enum property.  These codes, and how to handle them, are detailed here: https://www.trade.it/documentation/api#ErrorHandling
@@ -16,6 +17,9 @@ TradeItSDK.linkedBrokerManager.getAvailableBrokers(
 ```
 
 ### Linking a user's broker login
+This should be done using OAuth. See [[Linking a broker with OAuth|Linking-a-broker-with-OAuth]]
+
+The following is deprecated and will eventually stop working:
 ```swift
 let authInfo = TradeItAuthenticationInfo(
     id: "dummy",
