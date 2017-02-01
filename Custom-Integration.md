@@ -1,3 +1,7 @@
+###Branch
+`ak/yahoo_trade`
+
+###Integration
 The following code will launch the OAuth flow (use your deep link URL):
 ```swift
 TradeItSDK.yahooLauncher.launchOAuth( 
