@@ -2,6 +2,10 @@
 `ak/yahoo_trade`
 
 ###Integration
+```swift
+TradeItSDK.configure(apiKey: "tradeit-test-api-key", environment: TradeItEmsTestEnv)
+```
+
 The following code will launch the OAuth flow (use your deep link URL):
 ```swift
 TradeItSDK.yahooLauncher.launchOAuth( 
