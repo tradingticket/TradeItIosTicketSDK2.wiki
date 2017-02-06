@@ -2,8 +2,15 @@
 `ak/yahoo_trade`
 
 ###Integration
+First, configure the `TradeItSDK` (preferably as soon as possible, e.g. in `AppDelegate`)
 ```swift
-TradeItSDK.configure(apiKey: "tradeit-test-api-key", environment: TradeItEmsTestEnv)
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    override init() {
+        super.init() 
+        TradeItSDK.configure(apiKey: "tradeit-test-api-key", environment: TradeItEmsTestEnv)
+        ...
+    }
+    ...
 ```
 
 The following code will launch the OAuth flow (use your deep link URL):
