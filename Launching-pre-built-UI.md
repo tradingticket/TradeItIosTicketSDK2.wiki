@@ -39,6 +39,12 @@ TradeItSDK.launcher.launchBrokerLinking(fromViewController: self, onLinked: { li
 })
 ```
 
+### Disabling Portfolio
+To configure whether the Portfolio screen is accessible from the Trading flow use:
+```swift
+TradeItSDK.isPortfolioEnabled = false
+```
+
 ### Themes
 In order to visually integrate the TradeIt screens in to your app, you can create a `TradeItTheme` object.
 
