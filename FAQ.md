@@ -1,5 +1,5 @@
-### 1. Experiencing unusual latency or broker unavailable exceptions when making api calls?
+### 1. Experiencing unusual latency when making api calls?
 Brokers often run batch processing hours before the market open (9:30 EST), and brokers can be slower in the lead up to market open. If you have any more concern or question, please don't hesitate to contact us support@trade.it
 
-### 2. When running example app project from the SDK, I am facing errors regarding missing framework like promiseKit, MBProgressHUD, SwiftyUserDefaults?
+### 2. When running example app from the SDK, I am facing errors regarding missing framework like promiseKit, MBProgressHUD, SwiftyUserDefaults?
 Make sure you run 'pod install' before you run the exampleApp. 
