@@ -14,8 +14,8 @@ TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
 )
 ```
 
-# Deep Linking
-A successful OAuth login results in the browser redirecting to the provided callback with an appended query string:
+# OAuth Completion
+A successful OAuth login results in the browser redirecting to the provided callback with an appended query string including the `oAuthVerifier`. Example:
 
 ```
 tradeItExampleApp://completeOAuth?oAuthVerifier=123-456-789-000
