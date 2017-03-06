@@ -3,12 +3,13 @@
 | Parameter | Value |
 | ------------- | ---------- |
 | `apiKey` | TradeIt API key |
+| `publisherUserId` | Unique Identifier for the user |
 | `symbol` | Stock Symbol |
 | `symbolClass` | `EQUITY_OR_ETF`, `OPTION`, `MUTUAL_FUNDS`, `FIXED_INCOME`, `FX`, `FUTURE`, `UNKNOWN` |
 
 ##### Example
 ```
-curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/events/search?apiKey=tradeit-test-api-key&symbol=TSLA&symbolClass=EQUITY_OR_ETF"
+curl -X POST "https://ams.tradingticket.com/api/v1/userEvents/search?apiKey=tradeit-test-api-key&publisherUserId=publisher-user-id&symbol=TSLA&symbolClass=EQUITY_OR_ETF"
 ```
 
 ## Quote Events
@@ -16,12 +17,13 @@ curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/event
 | Parameter | Value |
 | ------------- | ---------- |
 | `apiKey` | TradeIt API key |
+| `publisherUserId` | Unique Identifier for the user |
 | `symbol` | Stock Symbol |
 | `symbolClass` | `EQUITY_OR_ETF`, `OPTION`, `MUTUAL_FUNDS`, `FIXED_INCOME`, `FX`, `FUTURE`, `UNKNOWN` |
 
 ##### Example
 ```
-curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/events/quote?apiKey=tradeit-test-api-key&symbol=TSLA&symbolClass=EQUITY_OR_ETF"
+curl -X POST "https://ams.tradingticket.com/api/v1/userEvents/quote?apiKey=tradeit-test-api-key&publisherUserId=publisher-user-id&symbol=TSLA&symbolClass=EQUITY_OR_ETF"
 ```
 
 ## Watch List Events
@@ -29,13 +31,14 @@ curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/event
 | Parameter | Value |
 | ------------- | ---------- |
 | `apiKey` | TradeIt API key |
+| `publisherUserId` | Unique Identifier for the user |
 | `symbol` | Stock Symbol |
 | `symbolClass` | `EQUITY_OR_ETF`, `OPTION`, `MUTUAL_FUNDS`, `FIXED_INCOME`, `FX`, `FUTURE`, `UNKNOWN` |
 | `action` | `ADD`, `REMOVE` |
 
 ##### Example
 ```
-curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/events/watchList?apiKey=tradeit-test-api-key&symbol=TSLA&symbolClass=EQUITY_OR_ETF&action=ADD"
+curl -X POST "https://ams.tradingticket.com/api/v1/userEvents/watchList?apiKey=tradeit-test-api-key&publisherUserId=publisher-user-id&symbol=TSLA&symbolClass=EQUITY_OR_ETF&action=ADD"
 ```
 
 ## Paper Trade Events
@@ -43,6 +46,7 @@ curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/event
 | Parameter | Value |
 | ------------- | ---------- |
 | `apiKey` | TradeIt API key |
+| `publisherUserId` | Unique Identifier for the user |
 | `symbol` | Stock Symbol |
 | `symbolClass` | `EQUITY_OR_ETF`, `OPTION`, `MUTUAL_FUNDS`, `FIXED_INCOME`, `FX`, `FUTURE`, `UNKNOWN` |
 | `action` | `BUY`, `SELL`, `SELL_SHORT`, `BUY_TO_COVER` |
@@ -50,5 +54,5 @@ curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/event
 
 ##### Example
 ```
-curl -X POST "https://ams.tradingticket.com/api/v1/users/publisher-user-id/events/paperTrade?apiKey=tradeit-test-api-key&symbol=TSLA&symbolClass=EQUITY_OR_ETF&action=SELL"
+curl -X POST "https://ams.tradingticket.com/api/v1/userEvents/paperTrade?apiKey=tradeit-test-api-key&publisherUserId=publisher-user-id&symbol=TSLA&symbolClass=EQUITY_OR_ETF&action=SELL"
 ```
