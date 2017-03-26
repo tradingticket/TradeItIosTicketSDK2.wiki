@@ -8,12 +8,12 @@ source 'https://github.com/tradingticket/SpecRepo'
 
 target 'YourProjectTargetName' do
   use_frameworks!
-  pod 'TradeItIosTicketSDK2', '~> 1.0.6'
+  pod 'TradeItIosTicketSDK2', '~> 1.1.0'
 end
 ```
 
 ### Carthage
 To integrate the Trade.it SDK into your Xcode project using [Carthage](https://github.com/Carthage/Carthage), specify it in your Cartfile:
 ```
-github "tradingticket/TradeItIosTicketSDK2" ~> 1.0.6
+github "tradingticket/TradeItIosTicketSDK2" ~> 1.1.0
 ```
