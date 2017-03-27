@@ -21,7 +21,12 @@ A successful OAuth login results in the browser redirecting to the provided call
 tradeItExampleApp://completeOAuth?oAuthVerifier=123-456-789-000
 ```
 
-This should be set up to deep link back into your app. If you already have deep linking in your app, make sure to use a unique host/path for the Trade.it OAuth flow. Deep linking is handled in `AppDelegate`. You need to pass the URL and the top most view controller to complete the OAuth flow. For example:
+This should be set up to deep link back into your app. If you already have deep linking in your app, make sure to use a unique host/path for the Trade.it OAuth flow. Deep linking is handled in `AppDelegate`. 
+
+## Complete flow using TradeIt OAuth screens
+
+You need to pass the URL and the top most view controller to complete the OAuth flow. For example:
+
 ```swift
 // In AppDelegate
 func application(_ application: UIApplication,
@@ -31,4 +36,20 @@ func application(_ application: UIApplication,
     // Get the top view controller to pass to the launcher
     TradeItSDK.launcher.handleOAuthCallback(onViewController: topViewController, oAuthCallbackUrl: url)
 }
+```
+
+## Complete flow using custom screens
+
+Extract the OAuthVerifier and pass it in to the SDK to complete:
+
+```swift
+TradeItSDK.linkedBrokerManager.completeOAuth(
+    withOAuthVerifier: oAuthVerifier,
+    onSuccess: { linkedBroker in
+        print("=====> OAuth successful for \(linkedBroker.brokerName)!")
+    },
+    onFailure: { errorResult in
+        print("=====> ERROR: OAuth failed! \(errorResult.errorCode): \(errorResult.shortMessage): \(errorResult.longMessages?.first)")
+    }
+)
 ```
