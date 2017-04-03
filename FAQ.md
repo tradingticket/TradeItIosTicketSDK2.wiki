@@ -3,3 +3,7 @@ Brokers often run batch processing hours before the market open (9:30 EST), and 
 
 ### 2. When running example app from the SDK, I am facing errors regarding missing framework like promiseKit, MBProgressHUD, SwiftyUserDefaults?
 Make sure you run 'pod install' before you run the exampleApp. 
+
+### 3. Cannot upgrade to SDK 1.1.0+?
+Please refer to the following case -
+https://github.com/tradingticket/TradeItIosTicketSDK2/issues/151
