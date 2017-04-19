@@ -1,12 +1,12 @@
 # Launching OAuth
-After [initializing](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Usage) `TradeItSDK`, use the `linkedBrokerManager` instance to get the URL for the OAuth login popup. The `oAuthCallbackUrl` should be a deep link back into your app and will be used to pass the OAuthVerifier token back into the app. On success, launch the resulting URL in the system browser or a webview and the user will be presented with an OAuth login page.  
+After [initializing](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Usage) `TradeItSDK`, use the `linkedBrokerManager` instance to get the URL for the OAuth login popup. The `oAuthCallbackUrl` should be a deep link back into your app and will be used to pass the OAuthVerifier token back into the app. On success, launch the resulting URL in the system browser or a `UIWebView`/`SFSafariViewController` and the user will be presented with an OAuth login page.  
   
 ```swift
 TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
     withBroker: "dummy",
     oAuthCallbackUrl: "tradeItExampleApp://completeOAuth",
     onSuccess: { url in
-        UIApplication.shared.openURL(NSURL(string:url) as! URL)
+        UIApplication.shared.openURL(NSURL(string:url) as! URL) // or load in a UIWebView/SFSafariViewController
     }, onFailure: { errorResult in
         AlertManager().showError(errorResult,
                                  onViewController: self)
@@ -40,7 +40,7 @@ func application(_ application: UIApplication,
 
 ## Complete flow using custom screens
 
-Extract the OAuthVerifier and pass it in to the SDK to complete:
+Extract the OAuth verifier token and pass it in to the SDK to complete:
 
 ```swift
 TradeItSDK.linkedBrokerManager.completeOAuth(
