@@ -6,7 +6,8 @@ TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
     withBroker: "dummy",
     oAuthCallbackUrl: "tradeItExampleApp://completeOAuth",
     onSuccess: { url in
-        UIApplication.shared.openURL(NSURL(string:url) as! URL) // or load in a UIWebView/SFSafariViewController
+        // Do this OR load URL in a UIWebView/SFSafariViewController
+        UIApplication.shared.openURL(NSURL(string:url) as! URL)
     }, onFailure: { errorResult in
         AlertManager().showError(errorResult,
                                  onViewController: self)
