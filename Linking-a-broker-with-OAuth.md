@@ -26,7 +26,7 @@ This should be set up to deep link back into your app. If you already have deep 
 
 ## Complete flow using TradeIt OAuth screens
 
-You need to pass the URL and the top most view controller to complete the OAuth flow. For example:
+You need to pass the callback URL and the top most view controller to complete the OAuth flow. For example:
 
 ```swift
 // In AppDelegate
