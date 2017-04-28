@@ -1,9 +1,9 @@
 If you don't know what this page is then you are probably looking for [[Deep-Integration]]
 
-###Branch
+### Branch
 `ak/yahoo_trade`
 
-###Integration
+### Integration
 First, configure the `TradeItSDK` (preferably as soon as possible, e.g. in `AppDelegate`)
 ```swift
 class AppDelegate: UIResponder, UIApplicationDelegate {
