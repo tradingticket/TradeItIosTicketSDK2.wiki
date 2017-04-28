@@ -21,23 +21,34 @@ TradeItSDK.yahooLauncher.launchOAuth(
     fromViewController: self, 
     withCallbackUrl: "tradeItExampleScheme://completeYahooOAuth")
 ```
-When you receive the deep link, complete the OAuth flow like this:
+When you receive the deep link, complete the OAuth flow by passing the callback URL and the top most view controller to the launcher. Like this:
 ```swift
-TradeItSDK.linkedBrokerManager.completeOAuth(
-    withOAuthVerifier: oAuthVerifier,
-    onSuccess: { linkedBroker in
-        TradeItSDK.yahooLauncher.launchOAuthConfirmationScreen( 
-            fromViewController: self,
-            withLinkedBroker: linkedBroker)
-    }, onFailure: { errorResult in
-        // Do something with the error. The SDK has code for generating UIAlertController instances from errors if you want to use our alerts. Lemme know and I can show you.
-    }
-)
+// In AppDelegate
+func application(_ application: UIApplication,
+                 open url: URL,
+                 sourceApplication: String?,
+                 annotation: Any) -> Bool {
+    // Get the top view controller to pass to the launcher
+    TradeItSDK.yahooLauncher.handleOAuthCallback(
+        onTopmostViewController: topViewController,
+        oAuthCallbackUrl: url,
+        onOAuthCompletionSuccessHandler: { presentedViewController, oAuthCallbackUrl, linkedBroker in
+            // Dismiss the presented OAuth completion view controller
+            presentedViewController.dismiss(
+                animated: true,
+                completion: {
+                    // do whatever you want here like sending the user to the portfolio
+                }
+            )
+        }
+    )
+}
 ```
+
 And once a broker has been linked, the trading flow can be launched like this:
 ```swift
 let order = TradeItOrder()
-// Since you will be launching from a QSP screen with buy/sell buttons you can prepopulate symbol/action
+// Since you will be launching from a QSP screen with buy/sell buttons you can pre-populate symbol/action
 order.symbol = "YHOO"
 order.action = .buy
 TradeItSDK.yahooLauncher.launchTrading(fromViewController: self, withOrder: order)
