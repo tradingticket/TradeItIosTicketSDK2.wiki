@@ -35,7 +35,7 @@ func application(_ application: UIApplication,
                  sourceApplication: String?,
                  annotation: Any) -> Bool {
     // Get the top view controller to pass to the launcher
-    TradeItSDK.launcher.handleOAuthCallback(onViewController: topViewController, oAuthCallbackUrl: url)
+    TradeItSDK.launcher.handleOAuthCallback(onTopmostViewController: topViewController, oAuthCallbackUrl: url)
 }
 ```
 
