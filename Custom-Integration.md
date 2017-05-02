@@ -1,10 +1,12 @@
-### Overview
 Custom integration refers to using the `TradeItSDK.linkedBrokerManager` object as a programmatic workflow upon which you can build your own workflow and screens or use the user's raw balance/positions data in your app. The `linkedBrokerManager` can be used to link/relink/unlink a user's broker logins. It holds the list of linked brokers in `TradeItSDK.linkedBrokerManager.linkedBrokers`. Each of these `TradeItLinkedBroker` objects can be used to authenticate an active session with the broker. Once this has been done, the list of trading accounts associated with the linked broker are stored in `linkedBroker.accounts`. Each of these `TradeItLinkedBrokerAccount` objects can be used to trade and retrieve balances and positions. See below for further details and explicit code examples.
 
 ### Error handling
 Any methods which have an error/failure callback will return a `TradeItErrorResult` object that has an error code `errorCode` enum property.  These codes, and how to handle them, are detailed here: https://www.trade.it/documentation/api#ErrorHandling
 
-### Getting the list of available brokers
+# Linking a user's broker
+Brokers are linked using an OAuth flow to ensure security and privacy. Linked brokers are persisted by the SDK between app launches so should only need to be linked once unless the OAuth token expires or becomes invalidated or the user reinstalls the app. To use a linked broker for TradeIt functionality the linked broker must be authenticated to obtain a valid session.
+
+## Getting the list of available brokers
 The list of brokers available for use in your app is determined by your API key, and can also change due to intermittent service interruptions so it is important to retrieve a fresh list of available brokers when presenting the choice to users.
 ```swift
 TradeItSDK.linkedBrokerManager.getAvailableBrokers(
@@ -16,30 +18,46 @@ TradeItSDK.linkedBrokerManager.getAvailableBrokers(
     }
 ```
 
-### Linking a user's broker login
-Linked broker logins are persisted between app launches. See [[linked broker persistence|Usage#linked-broker-persistence]] for more details.
-
-Linking should now be done using OAuth. See [[Linking a broker with OAuth|Linking-a-broker-with-OAuth]].
-
-The following is deprecated and will eventually stop working:
+## Launching OAuth
+After [initializing](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/Usage) `TradeItSDK`, use the `linkedBrokerManager` instance to get the URL for the OAuth login popup. The `oAuthCallbackUrl` should be a deep link back into your app and will be used to pass the OAuthVerifier token back into the app. On success, launch the resulting URL in the system browser or a `UIWebView`/`SFSafariViewController` and the user will be presented with an OAuth login page.  
+  
 ```swift
-let authInfo = TradeItAuthenticationInfo(
-    id: "dummy",
-    andPassword: "pass",
-    andBroker: "dummy"
+TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
+    withBroker: "dummy",
+    oAuthCallbackUrl: "tradeItExampleApp://completeOAuth",
+    onSuccess: { url in
+        // Do this OR load URL in a UIWebView/SFSafariViewController
+        UIApplication.shared.openURL(NSURL(string:url) as! URL)
+    }, onFailure: { errorResult in
+        AlertManager().showError(errorResult,
+                                 onViewController: self)
+    }
 )
+```
 
-TradeItSDK.linkedBrokerManager.linkBroker(
-    authInfo: authInfo,
-    onSuccess: { linkedBroker in }
+## OAuth Completion
+A successful OAuth login results in the browser redirecting to the provided callback with an appended query string including the `oAuthVerifier`. Example:
+
+```
+tradeItExampleApp://completeOAuth?oAuthVerifier=123-456-789-000
+```
+
+This should be set up to deep link back into your app. If you already have deep linking in your app, make sure to use a unique host/path for the Trade.it OAuth flow. Deep linking is handled in `AppDelegate`. Intercept the deep link and extract the OAuth verifier token from the deep link URL and pass it in to the SDK to complete linking:
+
+```swift
+TradeItSDK.linkedBrokerManager.completeOAuth(
+    withOAuthVerifier: oAuthVerifier,
+    onSuccess: { linkedBroker in
+        print("=====> OAuth successful for \(linkedBroker.brokerName)!")
+    },
     onFailure: { errorResult in
-        print(errorResult)
+        print("=====> ERROR: OAuth failed! \(errorResult.errorCode): \(errorResult.shortMessage): \(errorResult.longMessages?.first)")
     }
 )
 ```
 
 ### Authenticating a linked broker
-Authenticating a linked broker creates a temporary session (~15 minutes) with the broker that allows for all other actions to be taken, such as trading and retrieving portfolio information.
+Authenticating a linked broker creates a temporary session (~30 minutes) with the broker that allows for all other actions to be taken, such as trading and retrieving portfolio information.
 ```swift
 linkedBroker.authenticateIfNeeded(
     onSuccess: {},
