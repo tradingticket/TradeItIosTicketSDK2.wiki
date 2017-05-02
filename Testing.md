@@ -1,6 +1,6 @@
 ### Dummy broker account
 
-In the Sandbox environment there is a Dummy broker available to perform tests without connecting a live broker account. All of the API interactions are stateless and return fake data. To login, select the Dummy broker and use the credentials:
+In the QA environment there is a Dummy broker available to perform tests without connecting a live broker account. All of the API interactions are stateless and return fake data. To login, select the Dummy broker and use the credentials:
 
 Depending on the username you choose (password will always be "pass"), you can emulate the following scenarios:
 
@@ -13,6 +13,10 @@ Depending on the username you choose (password will always be "pass"), you can e
 | dummyMultiple      | returns a user with multiple accounts                                                       |
 | dummySecurityImage | returns response with challenge image (mainly used for IB)                                  |
 | dummyOptionLong    | returns response with multiple options for the security question answer (answer is option1) |
+| dummy600 | Used to test session expiration. Links and authenticates, then expires the session after 10 requests until the session is reauthenticated
+|
+| dummy700 | Used to test OAuth token invalidation. Links and authenticates, then expires the OAuth token upon the first request until the broker is relinked. 
+|
 
 Any other credentials will fail to authenticate.
 
