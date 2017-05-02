@@ -25,13 +25,29 @@ After [initializing](https://github.com/tradingticket/TradeItIosTicketSDK2/wiki/
 ```swift
 TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
     withBroker: "dummy",
-    oAuthCallbackUrl: "tradeItExampleApp://completeOAuth",
+    oAuthCallbackUrl: "yourAppScheme://completeOAuth",
     onSuccess: { url in
         // Do this OR load URL in a UIWebView/SFSafariViewController
         UIApplication.shared.openURL(NSURL(string:url) as! URL)
     }, onFailure: { errorResult in
         AlertManager().showError(errorResult,
                                  onViewController: self)
+    }
+)
+```
+
+If the user needs to relink an already linked broker in order to update the OAuth token (the OAuth token has expired or become invalidated) then use this method instead of the above:
+```
+TradeItSDK.linkedBrokerManager.getOAuthLoginPopupForTokenUpdateUrl(
+    forLinkedBroker: linkedBroker, // The linked broker that needs to be relinked
+    onSuccess: { url in
+        // Do this OR load URL in a UIWebView/SFSafariViewController
+        UIApplication.shared.openURL(NSURL(string:url) as! URL)
+    }, onFailure: { errorResult in
+        AlertManager().showError(
+            errorResult,
+            onViewController: self
+        )
     }
 )
 ```
