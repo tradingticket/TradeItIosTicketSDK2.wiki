@@ -1,4 +1,4 @@
-If the user has no previously linked brokers, launching any of the pre-built screens will result in the user first being prompted to link a broker.
+All TradeIt functionality can be quickly and easily integrated just by launching the pre-built TradeIt screens from the SDK. Everything else will be taken care of by the SDK. If the user has no previously linked brokers, launching any of the pre-built TradeIt screens will result in the user first being prompted to link a broker.
 
 ### Launch Portfolio
 By default the first valid account is preselected.
