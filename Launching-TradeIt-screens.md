@@ -4,10 +4,10 @@ Almost all TradeIt functionality can be quickly and easily integrated just by la
 If the user has no previously linked brokers, launching any of the pre-built TradeIt screens will result in the user first being prompted to link a broker. Otherwise the broker linking UI flow can be manually launched like this:
 
 ```swift
-// ADD EXAMPLE
+TradeItSDK.launcher.launchBrokerLinking(fromViewController: self)
 ```
 
-When your app receives the deep link, the callback URL and the top most view controller need to be passed to `TradeItSDK.launcher.handleOAuthCallback` to complete the OAuth flow. Example:
+When the user has successfully authorized the linking, the SDK will deep link back into your app using the OAuth callback URL specified when you initialized the `TradeItSDK`. Your app should intercept the deep link and pass the callback URL and the top most currently presented view controller to `TradeItSDK.launcher.handleOAuthCallback` to complete the OAuth flow like this:
 
 ```swift
 // In AppDelegate
@@ -15,8 +15,21 @@ func application(_ application: UIApplication,
                  open url: URL,
                  sourceApplication: String?,
                  annotation: Any) -> Bool {
-    // Get the top view controller to pass to the launcher
-    TradeItSDK.launcher.handleOAuthCallback(onTopmostViewController: topViewController, oAuthCallbackUrl: url)
+    // Make sure to verify the deep link URL is the one you specified for the TradeItSDK before proceeding with launching handleOAuthCallback
+
+    // Get the top view controller to pass to the launcher. The below example works in the general case, but your app may need to implement custom logic to get the top-most presented view controller.
+    if var topViewController = UIApplication.shared.keyWindow?.rootViewController {
+        while let presentedViewController = topViewController.presentedViewController {
+            topViewController = presentedViewController
+        }
+
+        if let navController = topViewController as? UINavigationController,
+            let navTopViewController = navController.topViewController {
+            topViewController = navTopViewController
+        }
+
+        TradeItSDK.launcher.handleOAuthCallback(onTopmostViewController: topViewController, oAuthCallbackUrl: url)
+    }
 }
 ```
 
