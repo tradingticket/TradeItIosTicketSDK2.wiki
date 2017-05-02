@@ -5,7 +5,7 @@
 ### Integrating
 * [[Linking a broker with OAuth]]
 * [[Launching TradeIt screens]]
-* [[Integrating with your own screens]]
+* [[Custom integration]]
 * [[Testing]]
 * [[User Action Tracking]]
 
