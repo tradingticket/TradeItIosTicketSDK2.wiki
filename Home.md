@@ -3,7 +3,6 @@
 1. [[Usage]]
 
 ### Integrating
-* [[Linking a broker with OAuth]]
 * [[Launching TradeIt screens]]
 * [[Custom integration]]
 * [[Testing]]
