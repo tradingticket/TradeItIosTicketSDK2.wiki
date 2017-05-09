@@ -17,14 +17,12 @@ To manage ad campaigns for multiple advertisers and app partners we need to stan
 ### Page Targeting
 Advertisers would like to be able to target individual pages. For that to work you will need to pass a `pgtype` key-value in the `DFPRequest`. You should select the value from the list below that is most appropriate for each of your screens:
 
-| `pgtype` |
-|---|
-| `homepage` |
-| `watchlist` |
-| `trading` |
-| `portfolio` |
-| `confirmation` |
-| `general` |
+* `homepage`
+* `watchlist`
+* `trading`
+* `portfolio`
+* `confirmation`
+* `general`
 
 If you are an SDK user that uses the TradeIt screens, the TradeIt screens will already have this configured. If you have custom screens for trading and portfolio, you will need to add the ad views yourself.
 
