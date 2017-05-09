@@ -30,7 +30,7 @@ If you are an SDK user that uses the TradeIt screens, the TradeIt screens will a
 
 ### Example
 ```swift
-class HomeViewController : UIViewController {
+class HomeViewController: UIViewController {
     @IBOutlet weak var adView: DFPBannerView!
 
     override func viewDidLoad() {
@@ -38,7 +38,10 @@ class HomeViewController : UIViewController {
         adView.adUnitID = "<AdUnitIDFromTradeIt>"
         adView.rootViewController = self
         let request = DFPRequest()
-        request.customTargeting = ["pgtype": "homepage"]
+        request.customTargeting = [
+            "pgtype": "homepage", 
+            "pos": "top"
+        ]
         adView.load(request)
     }
 }
