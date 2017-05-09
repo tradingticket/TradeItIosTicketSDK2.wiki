@@ -34,6 +34,7 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         adView.adUnitID = "<AdUnitIDFromTradeIt>"
+        adView.adSize = kGADAdSizeBanner
         adView.rootViewController = self
         let request = DFPRequest()
         request.customTargeting = [
