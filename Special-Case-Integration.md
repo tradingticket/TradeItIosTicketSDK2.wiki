@@ -17,7 +17,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     ...
 ```
 ### Market Data
-Inject Yahoo market data by implementing the `MarketDataService` protocol.
+Inject Yahoo market data by implementing the `MarketDataService` protocol and passing into `TradeItSDK.configure()`.
 ```swift
 class YourCustomMarketDataService: MarketDataService {
     func getQuote(
