@@ -30,7 +30,7 @@ If you are an SDK user that uses the TradeIt screens, the TradeIt screens will a
 
 ### Example
 ```swift
-class HomeViewController: UIViewController, GADBannerViewDelegate {
+class HomeViewController : UIViewController {
     @IBOutlet weak var adView: DFPBannerView!
 
     override func viewDidLoad() {
