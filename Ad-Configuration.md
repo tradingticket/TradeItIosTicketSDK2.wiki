@@ -26,6 +26,8 @@ Advertisers would like to be able to target individual pages. For that to work y
 | `confirmation` |
 | `general` |
 
+If you are an SDK user that uses the TradeIt screens, the TradeIt screens will already have this configured. If you have custom screens for trading and portfolio, you will need to add the ad views yourself.
+
 ### Example
 ```swift
 class HomeViewController: UIViewController, GADBannerViewDelegate {
@@ -45,8 +47,8 @@ class HomeViewController: UIViewController, GADBannerViewDelegate {
 ### Mediation
 There are 2 ways of handling mediation based on how much you want to manage:
 
-#### TradeIt Mediation
+##### TradeIt Mediation
 If you provide us with your existing Ad Unit ID we can configure mediation through DFP so that you should always get an ad returned with your existing AdMob setup.
 
-#### Custom Mediation
-If you have other ad sources that aren't integrated with Google DFP or want to manage the mediation yourself, you are welcome to do so. You can use `GADBannerViewDelegate` and implement `adView:didFailToReceiveAdWithError:` to change the Ad Unit ID of the view and call make another request.
+##### Custom Mediation
+If you have other ad sources that aren't integrated with Google DFP or want to manage the mediation yourself, you are welcome to do so. You can use `GADBannerViewDelegate` and implement `adView:didFailToReceiveAdWithError:` to change the Ad Unit ID of the view and make another request.
