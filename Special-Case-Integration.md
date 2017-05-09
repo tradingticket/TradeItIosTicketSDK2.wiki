@@ -42,21 +42,23 @@ class YourCustomMarketDataService: MarketDataService {
 
 ```
 
-Inject 
-
+### Linking
 The following code will launch the OAuth flow (use your deep link URL):
 ```swift
 TradeItSDK.yahooLauncher.launchOAuth( 
     fromViewController: self, 
-    withCallbackUrl: "tradeItExampleScheme://completeYahooOAuth")
+    withCallbackUrl: "tradeItExampleScheme://completeYahooOAuth"
+)
 ```
 When you receive the deep link, complete the OAuth flow by passing the callback URL and the top most view controller to the launcher. Like this:
 ```swift
 // In AppDelegate
-func application(_ application: UIApplication,
-                 open url: URL,
-                 sourceApplication: String?,
-                 annotation: Any) -> Bool {
+func application(
+    _ application: UIApplication,
+    open url: URL,
+    sourceApplication: String?,
+    annotation: Any
+) -> Bool {
     // Get the top view controller to pass to the launcher
     TradeItSDK.yahooLauncher.handleOAuthCallback(
         onTopmostViewController: topViewController,
@@ -74,6 +76,7 @@ func application(_ application: UIApplication,
 }
 ```
 
+### Trading
 And once a broker has been linked, the trading flow can be launched like this:
 ```swift
 let order = TradeItOrder()
