@@ -1,19 +1,48 @@
 If you don't know what this page is then you are probably looking for [[Custom Integration]]
 
-### Branch
-`ak/yahoo_trade`
-
-### Integration
+### Configuration
 First, configure the `TradeItSDK` (preferably as soon as possible, e.g. in `AppDelegate`)
 ```swift
 class AppDelegate: UIResponder, UIApplicationDelegate {
     override init() {
         super.init() 
-        TradeItSDK.configure(apiKey: "tradeit-test-api-key", environment: TradeItEmsTestEnv)
+        TradeItSDK.configure(
+            apiKey: "tradeit-test-api-key",
+            oAuthCallbackUrl: URL(string: "tradeItExampleScheme://completeOAuth")!,
+            environment: TradeItEmsTestEnv,
+            marketDataService: YourCustomMarketDataService() // See below for details
+        )
         ...
     }
     ...
 ```
+### Market Data
+Inject Yahoo market data by implementing the `MarketDataService` protocol.
+```swift
+class YourCustomMarketDataService: MarketDataService {
+    func getQuote(
+        symbol: String,
+        onSuccess: @escaping (TradeItQuote) -> Void,
+        onFailure: @escaping (TradeItErrorResult) -> Void
+    ) {
+        // Get Yahoo market data for symbol and populate a TradeItQuote
+        let quote = TradeItQuote()
+        quote.companyName = yahooMarketData.companyName // "Yahoo! Inc."
+        quote.lastPrice = yahooMarketData.lastPrice // 1337.42
+        quote.change = yahooMarketData.change // 42.1337
+        quote.pctChange = yahooMarketData.percentChange // -123.456
+        quote.dateTime = yahooMarketDate.timestamp // "12:34:56"
+        onSuccess(quote)
+        
+        // OR if failed to get market data, create an error
+        let error = TradeItErrorResult.error(withSystemMessage: "Some technical reason for failure")
+        onFailure(error)
+    }
+}
+
+```
+
+Inject 
 
 The following code will launch the OAuth flow (use your deep link URL):
 ```swift
