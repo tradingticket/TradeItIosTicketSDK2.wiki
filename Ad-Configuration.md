@@ -11,7 +11,7 @@ To manage ad campaigns for multiple advertisers and app partners we need to stan
 | General | `top` | `320x50` | `728x90` |
 | | `content1` | `300x250` | `300x250` or `300x600` |
 | | `content2` | `300x250` | `300x250` or `300x600` |
-| Portfolio, Trading, Confirmation | `bot` | `320x50` | `728x90` |
+| Portfolio, Trading, Confirmation | `bot` | `320x100` | `728x90` |
 
 
 ### Page Targeting
