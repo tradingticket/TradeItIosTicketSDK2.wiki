@@ -8,11 +8,11 @@ To manage ad campaigns for multiple advertisers and app partners we need to stan
 
 | Page Template | Position | Mobile Size | Tablet Size |
 |---|---|---|---|
-| General | `top` | `320x50` | `728x90` |
-| | `content1` | `300x250` | `300x250` or `300x600` |
-| | `content2` | `300x250` | `300x250` or `300x600` |
-| Portfolio, Confirmation | `bot` | `320x50` | `728x90` |
-| Trading | `bot` | `320x100` | `728x90` |
+| General | `top` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
+| | `content1` | `300x250` `kGADAdSizeMediumRectangle` | `300x250` `kGADAdSizeMediumRectangle` |
+| | `content2` | `300x250` `kGADAdSizeMediumRectangle` | `300x250` `kGADAdSizeMediumRectangle` |
+| Portfolio, Confirmation | `bot` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
+| Trading | `bot` | `320x100` `kGADAdSizeLargeBanner` | `728x90` `kGADAdSizeLeaderboard` |
 
 
 ### Page Targeting
