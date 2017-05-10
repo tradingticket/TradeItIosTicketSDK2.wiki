@@ -11,7 +11,7 @@ To manage ad campaigns for multiple advertisers and app partners we need to stan
 | General | `top` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
 | | `content1` | `300x250` `kGADAdSizeMediumRectangle` | `300x250` `kGADAdSizeMediumRectangle` |
 | | `content2` | `300x250` `kGADAdSizeMediumRectangle` | `300x250` `kGADAdSizeMediumRectangle` |
-| Portfolio, Confirmation | `bot` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
+| Portfolio<br />Confirmation | `bot` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
 | Trading | `bot` | `320x100` `kGADAdSizeLargeBanner` | `728x90` `kGADAdSizeLeaderboard` |
 
 
