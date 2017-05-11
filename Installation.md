@@ -4,6 +4,7 @@ Follow the [Cocoapods: Getting started guide](https://guides.cocoapods.org/using
 Add the TradeIt spec repo as a source and the Ticket SDK pod as a dependency of the project target:
 
 ```ruby
+source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/tradingticket/SpecRepo'
 
 target 'YourProjectTargetName' do
