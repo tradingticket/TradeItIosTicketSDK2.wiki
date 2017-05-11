@@ -25,7 +25,7 @@ Advertisers would like to be able to target individual pages. For that to work y
 * `confirmation`
 * `general`
 
-If you are an SDK user that uses the TradeIt screens, the TradeIt screens will already have this configured. If you have custom screens for trading and portfolio, you will need to add the ad views yourself.
+If you are the TradeIt Swift SDK and TradeIt screens, it will already have this configured. If you are on the old SDK or have custom screens, you will need to add the ad views yourself to those screens.
 
 ### Example
 ```swift
