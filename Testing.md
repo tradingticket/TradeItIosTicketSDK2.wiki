@@ -17,6 +17,7 @@ Depending on the username you choose (password will always be "pass"), you can e
 |
 | dummy700 | Used to test OAuth token invalidation. Links and authenticates, then expires the OAuth token upon the first request until the broker is relinked. 
 |
+| dummyDelay | Used to reproduce the IB account activation in progress: once you link dummyDelay, the error 800 will be returned for ten minutes |
 
 Any other credentials will fail to authenticate.
 
