@@ -12,6 +12,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             environment: TradeItEmsTestEnv,
             marketDataService: YourCustomMarketDataService() // See below for details
         )
+
+        // Set API base URL/host for each environment like this:
+        TradeItSDK.set(host: "https://example.com/myAPI/", forEnvironment: TradeItEmsProductionEnv)
+        TradeItSDK.set(host: "https://qa.example.com:1234/myAPI/", forEnvironment: TradeItEmsTestEnv)
         ...
     }
     ...
