@@ -97,7 +97,7 @@ TradeItSDK.yahooLauncher.launchTrading(
             presentingViewController.present(yahooPortfolioViewController, animated: true, completion: nil)
         }
 
-        // OR replace nav view stack with portfolio
+        // OR replace navigationController view stack with portfolio
         if let navController = self.navigationController {
            navController.setViewControllers([yahooPortfolioViewController], animated: true)
         }
