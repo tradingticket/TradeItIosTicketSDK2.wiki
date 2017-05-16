@@ -87,5 +87,20 @@ let order = TradeItOrder()
 // Since you will be launching from a QSP screen with buy/sell buttons you can pre-populate symbol/action
 order.symbol = "YHOO"
 order.action = .buy
-TradeItSDK.yahooLauncher.launchTrading(fromViewController: self, withOrder: order)
+TradeItSDK.yahooLauncher.launchTrading(
+    fromViewController: self,
+    withOrder: order,
+    onViewPortfolioTappedHandler: { presentedViewController, linkedBrokerAccount in
+        // Go to Yahoo portfolio for linkedBrokerAccount by dismissing presentedViewController
+        if let presentingViewController = presentedViewController.presentingViewController {
+            presentingViewController.dismiss(animated: true, completion: nil)
+            presentingViewController.present(yahooPortfolioViewController, animated: true, completion: nil)
+        }
+
+        // OR replace nav view stack with portfolio
+        if let navController = self.navigationController {
+           navController.setViewControllers([yahooPortfolioViewController], animated: true)
+        }
+    }
+)
 ```
