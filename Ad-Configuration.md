@@ -4,7 +4,7 @@ Ensure the [Google Ad SDK](https://developers.google.com/mobile-ads-sdk/docs/dfp
 We will provide each of you with an Ad Unit ID to use in the Ad SDK configuration. See the [Mediation](#mediation) section for details on how to handle your existing ad sources.
 
 ### Page Templates, Positions and Sizes
-To manage ad campaigns for multiple advertisers and app partners we need to standardise the ad sizes available. You need to create the ad views supporting these sizes below.
+To manage ad campaigns for multiple advertisers and app partners we need to standardise the ad sizes available. You need to create the ad views supporting these sizes below. Ensure that the view is centered and has an appropriate background colour to fill in any room next to the ads.
 
 | Page Template | Position | Mobile Size | Tablet Size |
 |---|---|---|---|
@@ -13,7 +13,6 @@ To manage ad campaigns for multiple advertisers and app partners we need to stan
 | | `content2` | `300x250` `kGADAdSizeMediumRectangle` | `300x250` `kGADAdSizeMediumRectangle` |
 | Portfolio and<br />Confirmation | `bot` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
 | Trading | `bot` | `320x100` `kGADAdSizeLargeBanner` | `728x90` `kGADAdSizeLeaderboard` |
-
 
 ### Page Targeting
 Advertisers would like to be able to target individual pages. For that to work you will need to pass a `pgtype` key-value in the `DFPRequest`. You should select the value from the list below that is most appropriate for each of your screens:
