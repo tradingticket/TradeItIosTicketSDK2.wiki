@@ -30,6 +30,7 @@ func application(_ application: UIApplication,
 
         TradeItSDK.launcher.handleOAuthCallback(onTopmostViewController: topViewController, oAuthCallbackUrl: url)
     }
+    return true
 }
 ```
 
