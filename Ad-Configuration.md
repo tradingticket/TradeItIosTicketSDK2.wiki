@@ -13,6 +13,8 @@ To manage ad campaigns for multiple advertisers and app partners we need to stan
 | | `content2` | `300x250` `kGADAdSizeMediumRectangle` | `300x250` `kGADAdSizeMediumRectangle` |
 | Portfolio and<br />Confirmation | `bot` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
 | Trading | `bot` | `320x100` `kGADAdSizeLargeBanner` | `728x90` `kGADAdSizeLeaderboard` |
+| Welcome | `bot` | `320x100` `kGADAdSizeLargeBanner` | `728x90` `kGADAdSizeLeaderboard` |
+| Link | `bot` | `320x50` `kGADAdSizeBanner` | `728x90` `kGADAdSizeLeaderboard` |
 
 ### Page Targeting
 Advertisers would like to be able to target individual pages. For that to work you will need to pass a `pgtype` key-value in the `DFPRequest`. You should select the value from the list below that is most appropriate for each of your screens:
@@ -22,6 +24,8 @@ Advertisers would like to be able to target individual pages. For that to work y
 * `trading`
 * `portfolio`
 * `confirmation`
+* `welcome`
+* `link`
 * `general`
 
 If you are the TradeIt Swift SDK and TradeIt screens, it will already have this configured. If you are on the old SDK or have custom screens, you will need to add the ad views yourself to those screens.
