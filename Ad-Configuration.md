@@ -50,6 +50,28 @@ class HomeViewController: UIViewController {
 }
 ```
 
+### TradeIt SDK Screens
+If you are using the TradeIt SDK screens, version `1.1.4` has the ads pre-built in to the screen. You need to update your Podfile with the following pods:
+
+#### Installation
+```ruby
+source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/tradingticket/SpecRepo'
+
+target 'YourProjectTargetName' do
+  use_frameworks!
+  pod 'TradeItIosTicketSDK2', '~> 1.1.4'
+  pod 'TradeItIosAdAdapterSDK', '~> 0.0.1'
+end
+```
+
+#### Configuration
+When you configure the `TradeItSDK` in your `AppDelegate`, attach the `TradeItAdService` using the `adUnitId` provided by TradeIt:
+
+```swift
+TradeItSDK.adService = TradeItAdService(adUnitId: "/24074087/TradeIt.Test1")
+```
+
 ### Mediation
 There are 2 ways of handling mediation based on how much you want to manage:
 
