@@ -24,6 +24,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     ...
 ```
 
+### Custom host configuration
+
+Configure the SDK to point to the Yahoo backend host like this:
+
+```swift
+TradeItSDK.set(host: "https://yahoobackend.com/yahooAPI/", forEnvironment: TradeItEmsProductionEnv)
+TradeItSDK.set(host: "https://qa.yahoobackend.com:1234/yahooAPI/", forEnvironment: TradeItEmsTestEnv)
+```
+
 ### Cookies
 
 Inject Yahoo user cookies by implementing the `CookieService` protocol and passing into `TradeItSDK.configure()`.
