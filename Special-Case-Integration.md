@@ -28,7 +28,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 Inject Yahoo user cookies by implementing the `CookieService` protocol and passing into `TradeItSDK.configure()`.
 
-```
+```swift
 class TestCookieService: NSObject, CookieService {
     public func getCookies() -> [HTTPCookie] {
         // Get Yahoo user cookie and populate a list of HTTPCookie objects
