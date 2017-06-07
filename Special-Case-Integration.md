@@ -77,14 +77,18 @@ class YourCustomMarketDataService: MarketDataService {
 ```
 
 ### Linking
+
 The following code will launch the OAuth flow (use your deep link URL):
+
 ```swift
 TradeItSDK.yahooLauncher.launchOAuth( 
     fromViewController: self, 
     withCallbackUrl: "tradeItExampleScheme://completeYahooOAuth"
 )
 ```
+
 When you receive the deep link, complete the OAuth flow by passing the callback URL and the top most view controller to the launcher. Like this:
+
 ```swift
 // In AppDelegate
 func application(
@@ -111,7 +115,9 @@ func application(
 ```
 
 ### Trading
+
 And once a broker has been linked, the trading flow can be launched like this:
+
 ```swift
 let order = TradeItOrder()
 // Since you will be launching from a QSP screen with buy/sell buttons you can pre-populate symbol/action
