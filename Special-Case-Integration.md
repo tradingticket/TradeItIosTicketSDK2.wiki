@@ -1,7 +1,9 @@
 If you don't know what this page is then you are probably looking for [[Custom Integration]]
 
 ### Configuration
+
 First, configure the `TradeItSDK` (preferably as soon as possible, e.g. in `AppDelegate`)
+
 ```swift
 class AppDelegate: UIResponder, UIApplicationDelegate {
     override init() {
@@ -10,7 +12,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             apiKey: "tradeit-test-api-key",
             oAuthCallbackUrl: URL(string: "tradeItExampleScheme://completeOAuth")!,
             environment: TradeItEmsTestEnv,
-            marketDataService: YourCustomMarketDataService() // See below for details
+            marketDataService: YourCustomMarketDataService(), // See below for details
+            cookieService: YourCustomCookieService() // See below for details
         )
 
         // Set API base URL/host for each environment like this:
@@ -20,8 +23,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     ...
 ```
+
+### Cookies
+
+Inject Yahoo user cookies by implementing the `CookieService` protocol and passing into `TradeItSDK.configure()`.
+
+```
+class TestCookieService: NSObject, CookieService {
+    public func getCookies() -> [HTTPCookie] {
+        // Get Yahoo user cookie and populate a list of HTTPCookie objects
+        let yahooUserCookie: HTTPCookie = ...
+        return [yahooUserCookie]
+    }
+}
+```
+
 ### Market Data
+
 Inject Yahoo market data by implementing the `MarketDataService` protocol and passing into `TradeItSDK.configure()`.
+
 ```swift
 class YourCustomMarketDataService: MarketDataService {
     func getQuote(
@@ -30,6 +50,7 @@ class YourCustomMarketDataService: MarketDataService {
         onFailure: @escaping (TradeItErrorResult) -> Void
     ) {
         // Get Yahoo market data for symbol and populate a TradeItQuote
+        let yahooMarketData = ...
         let quote = TradeItQuote()
         quote.companyName = yahooMarketData.companyName // "Yahoo! Inc."
         quote.lastPrice = yahooMarketData.lastPrice // 1337.42
