@@ -19,7 +19,7 @@ TradeItSDK.launcher.launchFxTrading(fromViewController: self, withOrder: order)
 ### Adding broker logos
 To inject broker logos in to the Welcome and Broker Selection screen you can implement the `BrokerLogoService`.
 ```swift
-class YourBrokerLogoService implements BrokerLogoService {
+class YourBrokerLogoService: BrokerLogoService {
     func getLogo(forBroker broker: String) -> UIImage? {
         // Load logo
     }
