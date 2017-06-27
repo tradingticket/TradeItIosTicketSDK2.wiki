@@ -1,4 +1,7 @@
 ## TradeIt eToro iOS SDK integration
+### Bump SDK version
+
+Update the SDK in your Podfile to `~> 1.1.7`
 
 ### Configuring the theme
 ```swift
