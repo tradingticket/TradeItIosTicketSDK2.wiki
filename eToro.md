@@ -16,6 +16,11 @@ order.symbol = "USD/AUD"
 TradeItSDK.launcher.launchFxTrading(fromViewController: self, withOrder: order)
 ```
 
+### Configure Welcome screen headline text
+```swift
+TradeItSDK.welcomeScreenHeadlineText = "Put your headline text here"
+```
+
 ### Adding broker logos
 To inject broker logos in to the Welcome and Broker Selection screen you can implement the `BrokerLogoService`.
 ```swift
