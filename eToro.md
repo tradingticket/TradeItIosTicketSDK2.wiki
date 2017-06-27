@@ -34,7 +34,8 @@ To inject broker logos in to the Welcome and Broker Selection screen you can imp
 ```swift
 class YourBrokerLogoService: BrokerLogoService {
     func getLogo(forBroker broker: String) -> UIImage? {
-        // Load logo
+        // Load logo into an instance of UIImage...
+        return logoImage
     }
 }
 
