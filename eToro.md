@@ -48,7 +48,7 @@ TradeItSDK.brokerLogoService = YourBrokerLogoService()
 ### Adding tracking to TradeIt screens
 We are using Google Analytics to track impressions on SDK screens. Rather than adding a dependency on the Google Analytics SDK, instead we're just going to use the Javascript version in a `UIWebView`.
 ```swift
-@objc public class TrackingService: NSObject, AdService {
+@objc public class BloombergTrackingService: NSObject, AdService {
     static let GA_ID = "UA-53437641-1"
 
     public func populate(adContainer: UIView, rootViewController: UIViewController, pageType: TradeItAdPageType, position: TradeItAdPosition) {
@@ -61,6 +61,9 @@ We are using Google Analytics to track impressions on SDK screens. Rather than a
         constraint.constant = 0
     }
 }
+
+# Configure SDK to use the new service
+TradeItSDK.adService = BloombergTrackingService()
 ```
 
 ### Adding tracking to Bloomberg screens that have a TradeIt button
