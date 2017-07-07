@@ -44,3 +44,27 @@ class YourBrokerLogoService: BrokerLogoService {
 
 TradeItSDK.brokerLogoService = YourBrokerLogoService()
 ```
+
+### Adding tracking to TradeIt screens
+We are using Google Analytics to track impressions on SDK screens. Rather than adding a dependency on the Google Analytics SDK, instead we're just going to use the Javascript version in a `UIWebView`.
+```swift
+@objc public class TrackingService: NSObject, AdService {
+    static let GA_ID = "UA-53437641-1"
+
+    public func populate(adContainer: UIView, rootViewController: UIViewController, pageType: TradeItAdPageType, position: TradeItAdPosition) {
+        guard let url = URL(string: "https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=\(TradeItAdPageType.labelFor(pageType))") else { return }
+        let webView = UIWebView()
+        let request = URLRequest(url: url)
+        webView.loadRequest(request)
+        adContainer.addSubview(webView)
+        guard let constraint = (adContainer.constraints.filter { $0.firstAttribute == .height }.first) else { return }
+        constraint.constant = 0
+    }
+}
+```
+
+### Adding tracking to Bloomberg screens that have a TradeIt button
+For quote pages that display a TradeIt button to launch in to trading you can add a hidden `UIWebView` pointing at:
+https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=quote/SYMBOL
+
+Substitute in the symbol that the user is looking at to the string.
