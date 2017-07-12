@@ -48,21 +48,52 @@ TradeItSDK.brokerLogoService = YourBrokerLogoService()
 ### Adding tracking to TradeIt screens
 We are using Google Analytics to track impressions on SDK screens. Rather than adding a dependency on the Google Analytics SDK, instead we're just going to use the Javascript version in a `UIWebView`.
 ```swift
+// Bloomberg Tracking Service test
 @objc public class BloombergTrackingService: NSObject, AdService {
     static let GA_ID = "UA-53437641-1"
 
     public func populate(adContainer: UIView, rootViewController: UIViewController, pageType: TradeItAdPageType, position: TradeItAdPosition) {
-        guard let url = URL(string: "https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=\(TradeItAdPageType.labelFor(pageType))") else { return }
-        let webView = UIWebView()
+        self.populate(
+            adContainer: adContainer,
+            rootViewController: rootViewController,
+            pageType: pageType,
+            position: position,
+            broker: nil,
+            symbol: nil,
+            instrument: nil
+        )
+    }
+
+    public func populate(
+        adContainer: UIView,
+        rootViewController: UIViewController,
+        pageType: TradeItAdPageType,
+        position: TradeItAdPosition,
+        broker: String? = nil,
+        symbol: String? = nil,
+        instrument: String? = nil,
+        trackPageViewAsPageType: Bool = true
+    ) {
+        // The pageType is classified based on ad targeting, but it will throw off tracking metrics.
+        // For instance we don't want to record a "trading" page view for every trading option selection screen they visit.
+        // So we default it to a "general" page view for those pages.
+        var trackingPageType = pageType
+        if !trackPageViewAsPageType { trackingPageType = .general }
+
+        guard let url = URL(
+            string: "https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=\(TradeItAdPageType.labelFor(trackingPageType))&broker=\(broker ?? "")&symbol=\(symbol ?? "")&instrument=\(instrument ?? "")"
+        ) else { return }
+
+        let webview = UIWebView()
         let request = URLRequest(url: url)
-        webView.loadRequest(request)
-        adContainer.addSubview(webView)
+        webview.loadRequest(request)
+        adContainer.addSubview(webview)
         guard let constraint = (adContainer.constraints.filter { $0.firstAttribute == .height }.first) else { return }
         constraint.constant = 0
     }
 }
 
-# Configure SDK to use the new service
+// Configure SDK to use the new service
 TradeItSDK.adService = BloombergTrackingService()
 ```
 
