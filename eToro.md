@@ -60,7 +60,7 @@ We are using Google Analytics to track impressions on SDK screens. Rather than a
             position: position,
             broker: nil,
             symbol: nil,
-            instrument: nil
+            instrumentType: nil
         )
     }
 
@@ -71,7 +71,7 @@ We are using Google Analytics to track impressions on SDK screens. Rather than a
         position: TradeItAdPosition,
         broker: String? = nil,
         symbol: String? = nil,
-        instrument: String? = nil,
+        instrumentType: String? = nil,
         trackPageViewAsPageType: Bool = true
     ) {
         // The pageType is classified based on ad targeting, but it will throw off tracking metrics.
@@ -81,7 +81,7 @@ We are using Google Analytics to track impressions on SDK screens. Rather than a
         if !trackPageViewAsPageType { trackingPageType = .general }
 
         guard let url = URL(
-            string: "https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=\(TradeItAdPageType.labelFor(trackingPageType))&broker=\(broker ?? "")&symbol=\(symbol ?? "")&instrument=\(instrument ?? "")"
+            string: "https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=\(TradeItAdPageType.labelFor(trackingPageType))&broker=\(broker ?? "")&symbol=\(symbol ?? "")&instrumentType=\(instrumentType ?? "")"
         ) else { return }
 
         let webview = UIWebView()
