@@ -32,19 +32,6 @@ TradeItSDK.launcher.launchFxTrading(fromViewController: self, withOrder: order)
 TradeItSDK.welcomeScreenHeadlineText = "Put your headline text here"
 ```
 
-### Adding broker logos
-To inject broker logos in to the Welcome and Broker Selection screen you can implement the `BrokerLogoService`.
-```swift
-class YourBrokerLogoService: BrokerLogoService {
-    func getLogo(forBroker broker: String) -> UIImage? {
-        // Load logo into an instance of UIImage...
-        return logoImage
-    }
-}
-
-TradeItSDK.brokerLogoService = YourBrokerLogoService()
-```
-
 ### Adding tracking to TradeIt screens
 We are using Google Analytics to track impressions on SDK screens. Rather than adding a dependency on the Google Analytics SDK, instead we're just going to use the Javascript version in a `UIWebView`.
 ```swift
