@@ -80,39 +80,4 @@ TradeItSDK.isPortfolioEnabled = false
 ```
 
 ### Themes
-In order to visually integrate the TradeIt screens in to your app, you can create a `TradeItTheme` object.
-
-The SDK includes a light and dark theme which you can modify as needed.
-
-```swift
-// Set light theme
-TradeItSDK.theme = TradeItTheme.light()
-
-// Set dark theme
-TradeItSDK.theme = TradeItTheme.dark()
-```
-
-The `TradeItTheme` object has the following properties to let you customise further.
-
-```swift
-let theme = TradeItTheme()
-
-theme.textColor // standard text color
-theme.warningTextColor // warning text color
-
-theme.backgroundColor // background color used on most screens including trading and linking screens
-theme.alternativeBackgroundColor // background color used on the portfolio screen
-
-theme.tableHeaderBackgroundColor // table header background color
-theme.tableHeaderTextColor // table header text color
-
-theme.interactivePrimaryColor // standard background color for buttons
-theme.interactiveSecondaryColor // standard text color for buttons
-
-theme.warningPrimaryColor // warning background color for buttons
-theme.warningSecondaryColor // warning text color for buttons
-
-theme.inputFrameColor // color used to frame input elements like UITextField
-
-TradeItSDK.theme = theme
-```
+See [UIAppearance](https://www.raywenderlich.com/108766/uiappearance-tutorial).
