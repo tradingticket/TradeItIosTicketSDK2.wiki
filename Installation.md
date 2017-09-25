@@ -9,7 +9,8 @@ source 'https://github.com/tradingticket/SpecRepo'
 
 target 'YourProjectTargetName' do
   use_frameworks!
-  pod 'TradeItIosTicketSDK2', '~> 1.1.0'
+  pod 'TradeItIosTicketSDK2', '~> 1.1.0' # For Swift 3
+  pod 'TradeItIosTicketSDK2', '~> 2.0.0' # For Swift 4
 end
 ```
 Then in your shell:
