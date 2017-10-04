@@ -1,4 +1,4 @@
-If you don't know what this page is then you are probably looking for [[Custom Integration]]
+If you don't know what this page is then you are probably looking for [Custom Integration](Custom-Integration)
 
 ### Configuration
 
