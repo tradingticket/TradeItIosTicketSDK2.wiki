@@ -3,10 +3,10 @@
 1. [Usage](Usage)
 
 ### Integrating
-* [Launching TradeIt screens](Launching TradeIt screens)
+* [Launching TradeIt screens](Launching-TradeIt-screens)
 * [Custom integration](Custom-integration)
 * [Testing](Testing)
-* [User Action Tracking](User Action Tracking)
+* [User Action Tracking](User-Action-Tracking)
 
 
 ### Example App
