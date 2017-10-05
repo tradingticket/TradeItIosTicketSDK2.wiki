@@ -15,7 +15,7 @@ TradeItSDK.isPortfolioEnabled = false
 ```
 
 ### Configuring user's region
-The country code should match ISO3166 alpha-2: http://dev.maxmind.com/geoip/legacy/codes/iso3166/
+The country code should match ISO3166 alpha-2: [http://dev.maxmind.com/geoip/legacy/codes/iso3166/](http://dev.maxmind.com/geoip/legacy/codes/iso3166/)
 ```swift
 TradeItSDK.userCountryCode = "GB"
 ```
@@ -86,6 +86,6 @@ TradeItSDK.adService = BloombergTrackingService()
 
 ### Adding tracking to Bloomberg screens that have a TradeIt button
 For quote pages that display a TradeIt button to launch in to trading you can add a hidden `UIWebView` pointing at:
-https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=quote/SYMBOL
+[https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=quote/SYMBOL](https://www.tradingticket.com/widget/bloomberg/sdkTracker.html?pageType=quote/SYMBOL)
 
 Substitute in the symbol that the user is looking at to the string.
