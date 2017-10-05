@@ -160,7 +160,7 @@ order.preview(onSuccess: { previewOrder, placeOrderCallback in
 ```
 
 ## Manual Initialization
-The SDK automatically [[persists linked brokers|Usage#linked-broker-persistence]] locally on the device between usages of your app. However, it is also possible to manually initialize linked brokers and the associated accounts if you have persisted the data elsewhere remotely. This can be used to sync a user's linked accounts between instances of the app on other devices/platforms without the user having to relink.
+The SDK automatically [persists linked brokers](Usage#linked-broker-persistence) locally on the device between usages of your app. However, it is also possible to manually initialize linked brokers and the associated accounts if you have persisted the data elsewhere remotely. This can be used to sync a user's linked accounts between instances of the app on other devices/platforms without the user having to relink.
 
 First, capture and persist the necessary data when a new broker is linked:
 ```Swift
