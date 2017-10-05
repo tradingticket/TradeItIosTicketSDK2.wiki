@@ -37,7 +37,7 @@ TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
 ```
 
 If the user needs to relink an already linked broker in order to update the OAuth token (the OAuth token has expired or become invalidated) then use this method instead of the above:
-```
+```swift
 TradeItSDK.linkedBrokerManager.getOAuthLoginPopupForTokenUpdateUrl(
     forLinkedBroker: linkedBroker, // The linked broker that needs to be relinked
     onSuccess: { url in
@@ -163,7 +163,7 @@ order.preview(onSuccess: { previewOrder, placeOrderCallback in
 The SDK automatically [persists linked brokers](Usage#linked-broker-persistence) locally on the device between usages of your app. However, it is also possible to manually initialize linked brokers and the associated accounts if you have persisted the data elsewhere remotely. This can be used to sync a user's linked accounts between instances of the app on other devices/platforms without the user having to relink.
 
 First, capture and persist the necessary data when a new broker is linked:
-```Swift
+```swift
 class MyViewController: UIViewController, TradeItOAuthDelegate {
     override func viewDidLoad() {
         TradeItSDK.linkedBrokerManager.oAuthDelegate = self
