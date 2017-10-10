@@ -46,6 +46,14 @@ let account = linkedBroker.accounts.first
 
 TradeItSDK.launcher.launchPortfolio(fromViewController: self, forLinkedBrokerAccount: account)
 ```
+
+### Launch Orders for an account
+```swift
+let linkedBroker = TradeItSDK.linkedBrokerManager.linkedBrokers.first
+let account = linkedBroker.accounts.first
+
+TradeItSDK.launcher.launchOrders(fromViewController: self, forLinkedBrokerAccount:account)
+```
 ### Launch Trading
 ```swift
 TradeItSDK.launcher.launchTrading(fromViewController: self)
