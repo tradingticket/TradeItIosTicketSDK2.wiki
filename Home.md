@@ -4,7 +4,7 @@
 
 ### Integrating
 * [Launching TradeIt screens](Launching-TradeIt-screens)
-* [Custom integration](Custom-integration)
+* [Custom integration](Custom-Integration)
 * [Testing](Testing)
 * [User Action Tracking](User-Action-Tracking)
 
