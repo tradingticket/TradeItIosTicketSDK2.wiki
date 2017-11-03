@@ -11,10 +11,12 @@ When the user has successfully authorized the linking, the SDK will deep link ba
 
 ```swift
 // In AppDelegate
-func application(_ application: UIApplication,
-                 open url: URL,
-                 sourceApplication: String?,
-                 annotation: Any) -> Bool {
+func application(
+    _ application: UIApplication,
+    open url: URL,
+    sourceApplication: String?,
+    annotation: Any
+) -> Bool {
     // Make sure to verify the deep link URL is the one you specified for the TradeItSDK before proceeding with launching handleOAuthCallback
 
     // Get the top view controller to pass to the launcher. The below example works in the general case, but your app may need to implement custom logic to get the top-most presented view controller.
