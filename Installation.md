@@ -9,8 +9,19 @@ source 'https://github.com/tradingticket/SpecRepo'
 
 target 'YourProjectTargetName' do
   use_frameworks!
-  pod 'TradeItIosTicketSDK2', '~> 1.1.0' # For Swift 3
-  pod 'TradeItIosTicketSDK2', '~> 2.0.0' # For Swift 4
+  pod 'TradeItIosTicketSDK2', '~> 1.1.35' # For Swift 3
+  pod 'TradeItIosTicketSDK2', '~> 2.1.0' # For Swift 4
+end
+
+post_install do |installer|
+        installer.pods_project.targets.each do |target|
+            if ['TradeItIosTicketSDK2'].include? target.name
+                target.build_configurations.each do |config|
+                    config.build_settings['SWIFT_VERSION'] = '3.2' # For Swift 3
+                    config.build_settings['SWIFT_VERSION'] = '4.0' # For Swift 4
+                end
+            end
+        end
 end
 ```
 Then in your shell:
