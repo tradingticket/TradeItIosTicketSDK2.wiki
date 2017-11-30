@@ -60,8 +60,8 @@ source 'https://github.com/tradingticket/SpecRepo'
 
 target 'YourProjectTargetName' do
   use_frameworks!
-  pod 'TradeItIosTicketSDK2', '~> 1.1.4'
-  pod 'TradeItIosAdAdapterSDK', '~> 0.0.1'
+  pod 'TradeItIosTicketSDK2', '~> 1.1.36'
+  pod 'TradeItIosAdAdapterSDK', '~> 0.0.2'
 end
 ```
 
