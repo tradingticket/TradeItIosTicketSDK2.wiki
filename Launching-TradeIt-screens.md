@@ -57,6 +57,15 @@ guard let account = TradeItSDK.linkedBrokerManager.linkedBrokers.first?.accounts
 
 TradeItSDK.launcher.launchOrders(fromViewController: self, forLinkedBrokerAccount: account)
 ```
+### Launch Transactions screen for an account
+```swift
+
+guard let account = TradeItSDK.linkedBrokerManager.linkedBrokers.first?.accounts.first else {
+   return
+}
+
+TradeItSDK.launcher.launchTransactions(fromViewController: self, forLinkedBrokerAccount: account)
+```
 ### Launch Trading
 ```swift
 TradeItSDK.launcher.launchTrading(fromViewController: self)
