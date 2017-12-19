@@ -33,5 +33,5 @@ pod install
 ### Carthage
 To integrate the Trade.it SDK into your Xcode project using [Carthage](https://github.com/Carthage/Carthage), specify it in your Cartfile:
 ```
-github "tradingticket/TradeItIosTicketSDK2" ~> 1.1.0
+github "tradingticket/TradeItIosTicketSDK2" ~> 1.1.39
 ```
