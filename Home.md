@@ -9,6 +9,7 @@ Check out our [iOS guide](https://www.trade.it/quickstart#get-started-trigger) f
 ## Portfolio View
 
 <img align="left" src="https://www.trade.it/img/ios-portfolio.png" width="35%">
+
 The portfolio view is an easy way to drop in a full view of your user’s portfolios with their balances and positions.
 <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
 
