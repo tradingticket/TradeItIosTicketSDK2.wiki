@@ -1,5 +1,3 @@
-# iOS SDK
-
 The TradeIt iOS SDK provides an easy way to integrate TradeIt services into an iOS app. 
 
 There is also a runnable example app included with the SDK. Run the "Example App" target to try it out. 
