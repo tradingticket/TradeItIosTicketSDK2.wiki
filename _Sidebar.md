@@ -1,4 +1,4 @@
-[[Home]]  
+[[iOS SDK]]  
 [[Installation]]  
 [[Usage]]  
 [[Launching TradeIt screens]]  
