@@ -2,7 +2,7 @@ The TradeIt iOS SDK provides an easy way to integrate TradeIt services into an i
 
 There is also a runnable example app included with the SDK. Run the "Example App" target to try it out. 
 
-Check out our [iOS guide](https://www.trade.it/quickstart#get-started-trigger) for even more information.
+Check out our [iOS guide](https://www.trade.it/quickstart#ios-guide#example-app) for even more information.
 
 ## Portfolio View
 
