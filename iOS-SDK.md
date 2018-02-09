@@ -24,7 +24,7 @@ Check out our [iOS guide](https://www.trade.it/quickstart#ios-guide#example-app)
 	<img align="right" src="https://www.trade.it/img/ios-welcome.png" width="35%">
         <img align="right" src="https://www.trade.it/img/ios-broker-list.png" width="35%">
         <img align="right" src="https://www.trade.it/img/ios-login.png" width="35%">
-        <img align="right" src="https://www.trade.it/img/ios-linking-png.png" width="35%">
+        <img align="right" src="https://www.trade.it/img/ios-linking-png.PNG" width="35%">
 
 	<p class="iosGuideDesc" style="max-width: 65%;">The Account Linking flow allows the end user to link their account to your app to support Portfolio View and/or Trading Ticket. When the user initiates account linking in your app, they will be directed to the broker’s oAuth flow. The broker’s oAuth flow provides the necessary security and encryption for the user’s login credentials. The sample screens below showcase the account linking for our simulation broker (dummy broker) but highlight how a broker’s oAuth flow would spawn a browser window for the broker being linked.</p>
 </div>
