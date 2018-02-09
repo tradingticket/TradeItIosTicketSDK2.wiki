@@ -29,7 +29,7 @@ Check out our [iOS guide](https://www.trade.it/quickstart#ios-guide#example-app)
 
 	<div class="iosGuideImg">
 		<img align="left" src="https://www.trade.it/img/ios-welcome.png" width="35%">
-    	<img align="left" src="https://www.trade.it/img/ios-broker-list.png" width="35%">
+    	<img align="left" src="https://www.trade.it/img/ios-brokerList.png" width="35%">
     	<img align="left" src="https://www.trade.it/img/ios-login.png" width="35%">
     	<img align="left" src="https://www.trade.it/img/ios-linking-png.PNG" width="35%">
     </div>	
