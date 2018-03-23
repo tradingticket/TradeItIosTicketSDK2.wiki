@@ -4,5 +4,5 @@
 [[Launching TradeIt screens]]  
 [[Custom integration]]  
 [[Testing]]  
-[[User Action Tracking]]  
+[[User action tracking]]  
 [[FAQ]]
