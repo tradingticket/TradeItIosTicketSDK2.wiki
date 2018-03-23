@@ -68,10 +68,11 @@ guard let account = TradeItSDK.linkedBrokerManager.linkedBrokers.first?.accounts
 TradeItSDK.launcher.launchTransactions(fromViewController: self, forLinkedBrokerAccount: account)
 ```
 ### Launch Trading screen
+#### Launch without a pre-configured order
 ```swift
 TradeItSDK.launcher.launchTrading(fromViewController: self)
 ```
-### Launch Trading with a pre-configured order
+#### Launch with a pre-configured order
 If a `TradeItOrder` is passed when launching trading, the trading ticket screen inputs will be prepopulated from the provided order.
 ```swift
 let order = TradeItOrder()
