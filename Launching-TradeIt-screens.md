@@ -41,7 +41,7 @@ By default the first valid account is preselected.
 ```swift
 TradeItSDK.launcher.launchPortfolio(fromViewController: self)
 ```
-### Launch Portfolio with a specific account pre-selected
+### Launch Portfolio screen with a specific account pre-selected
 ```swift
 let linkedBroker = TradeItSDK.linkedBrokerManager.linkedBrokers.first
 let account = linkedBroker.accounts.first
@@ -66,7 +66,7 @@ guard let account = TradeItSDK.linkedBrokerManager.linkedBrokers.first?.accounts
 
 TradeItSDK.launcher.launchTransactions(fromViewController: self, forLinkedBrokerAccount: account)
 ```
-### Launch Trading
+### Launch Trading screen
 ```swift
 TradeItSDK.launcher.launchTrading(fromViewController: self)
 ```
@@ -80,11 +80,11 @@ order.action = .buyToCover
 order.expiration = .goodForDay
 TradeItSDK.launcher.launchTrading(fromViewController: self, withOrder: order)
 ```
-### Launch Account Management
+### Launch Account Management screen
 ```swift
 TradeItSDK.launcher.launchAccountManagement(fromViewController: self)
 ```
-### Launch Account Linking
+### Launch Account Linking screen
 ```swift
 TradeItSDK.launcher.launchBrokerLinking(fromViewController: self, onLinked: { linkedBroker in
     print("Newly linked broker: \(linkedBroker)")
