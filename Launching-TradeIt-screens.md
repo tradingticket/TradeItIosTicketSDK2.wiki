@@ -38,7 +38,6 @@ func application(
 
 ### Launch Portfolio screen
 #### Launch with default preselected account
-By default the first valid account is preselected.
 ```swift
 TradeItSDK.launcher.launchPortfolio(fromViewController: self)
 ```
