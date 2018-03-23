@@ -37,11 +37,11 @@ func application(
 ```
 
 ### Launch Portfolio screen
-#### Launch with default preselected account
+#### With default account
 ```swift
 TradeItSDK.launcher.launchPortfolio(fromViewController: self)
 ```
-#### Launch with a specific account pre-selected
+#### With a specific account pre-selected
 ```swift
 let linkedBroker = TradeItSDK.linkedBrokerManager.linkedBrokers.first
 let account = linkedBroker.accounts.first
