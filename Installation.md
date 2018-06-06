@@ -18,7 +18,7 @@ post_install do |installer|
             if ['TradeItIosTicketSDK2'].include? target.name
                 target.build_configurations.each do |config|
                     config.build_settings['SWIFT_VERSION'] = '3.2' # For Swift 3
-                    config.build_settings['SWIFT_VERSION'] = '4.0' # For Swift 4
+                    config.build_settings['SWIFT_VERSION'] = '4.1' # For Swift 4
                 end
             end
         end
