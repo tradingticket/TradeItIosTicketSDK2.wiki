@@ -10,7 +10,7 @@ source 'https://github.com/tradingticket/SpecRepo'
 target 'YourProjectTargetName' do
   use_frameworks!
   pod 'TradeItIosTicketSDK2', '~> 1.1.43' # For Swift 3
-  pod 'TradeItIosTicketSDK2', '~> 2.0.5' # For Swift 4
+  pod 'TradeItIosTicketSDK2', '~> 2.0.7' # For Swift 4
 end
 
 post_install do |installer|
