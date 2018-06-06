@@ -2,7 +2,7 @@
 This must occur before using any functionality of the SDK.  If it is not called first, subsequent calls will cause the app to terminate!
 ```swift
 TradeItSDK.configure(
-    apiKey: API_KEY, // obtained by emailing contact@trade.it
+    apiKey: API_KEY, // obtained by registering for the Develoer Portal at: http://developers.trade.it/
     oAuthCallbackUrl: URL(string: "yourAppScheme://completeOAuth")!, // Use the existing deep link scheme for your app or register a new one
     environment: TradeItEmsTestEnv
 )
