@@ -16,7 +16,7 @@ post_install do |installer|
         installer.pods_project.targets.each do |target|
             if ['TradeItIosTicketSDK2'].include? target.name
                 target.build_configurations.each do |config|
-                    config.build_settings['SWIFT_VERSION'] = '4.1' # For Swift 4
+                    config.build_settings['SWIFT_VERSION'] = '4.1'
                 end
             end
         end
