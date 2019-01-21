@@ -1,6 +1,6 @@
 # Launching OAuth
-After [initializing](Usage) `TradeItSDK`, use the `linkedBrokerManager` instance to get the URL for the OAuth login popup. The `oAuthCallbackUrl` should be a deep link back into your app and will be used to pass the OAuthVerifier token back into the app. On success, launch the resulting URL in the system browser or a `UIWebView`/`SFSafariViewController` and the user will be presented with an OAuth login page.  
-  
+After [initializing](Usage) `TradeItSDK`, use the `linkedBrokerManager` instance to get the URL for the OAuth login popup. The `oAuthCallbackUrl` should be a deep link back into your app and will be used to pass the OAuthVerifier token back into the app. On success, launch the resulting URL in the system browser or a `UIWebView`/`SFSafariViewController` and the user will be presented with an OAuth login page.
+
 ```swift
 TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
     withBroker: "dummy",
@@ -8,9 +8,12 @@ TradeItSDK.linkedBrokerManager.getOAuthLoginPopupUrl(
     onSuccess: { url in
         // Do this OR load URL in a UIWebView/SFSafariViewController
         UIApplication.shared.openURL(NSURL(string:url) as! URL)
-    }, onFailure: { errorResult in
-        AlertManager().showError(errorResult,
-                                 onViewController: self)
+    },
+    onFailure: { errorResult in
+        AlertManager().showError(
+            errorResult,
+            onViewController: self
+        )
     }
 )
 ```
@@ -30,12 +33,17 @@ You need to pass the callback URL and the top most view controller to complete t
 
 ```swift
 // In AppDelegate
-func application(_ application: UIApplication,
-                 open url: URL,
-                 sourceApplication: String?,
-                 annotation: Any) -> Bool {
+func application(
+    _ application: UIApplication,
+    open url: URL,
+    sourceApplication: String?,
+    annotation: Any
+) -> Bool {
     // Get the top view controller to pass to the launcher
-    TradeItSDK.launcher.handleOAuthCallback(onTopmostViewController: topViewController, oAuthCallbackUrl: url)
+    TradeItSDK.launcher.handleOAuthCallback(
+        onTopmostViewController: topViewController,
+        oAuthCallbackUrl: url
+    )
 }
 ```
 
