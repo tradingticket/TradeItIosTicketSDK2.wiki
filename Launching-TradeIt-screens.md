@@ -30,7 +30,10 @@ func application(
             topViewController = navTopViewController
         }
 
-        TradeItSDK.launcher.handleOAuthCallback(onTopmostViewController: topViewController, oAuthCallbackUrl: url)
+        TradeItSDK.launcher.handleOAuthCallback(
+            onTopmostViewController: topViewController,
+            oAuthCallbackUrl: url
+        )
     }
     return true
 }
@@ -87,11 +90,15 @@ TradeItSDK.launcher.launchAccountManagement(fromViewController: self)
 ```
 ### Launch Account Linking screen
 ```swift
-TradeItSDK.launcher.launchBrokerLinking(fromViewController: self, onLinked: { linkedBroker in
-    print("Newly linked broker: \(linkedBroker)")
-}, onFlowAborted: {
-    print("User aborted linking")
-})
+TradeItSDK.launcher.launchBrokerLinking(
+    fromViewController: self,
+    onLinked: { linkedBroker in
+        print("Newly linked broker: \(linkedBroker)")
+    },
+    onFlowAborted: {
+        print("User aborted linking")
+    }
+)
 ```
 
 ### Disabling Portfolio
