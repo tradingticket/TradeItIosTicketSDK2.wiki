@@ -49,7 +49,10 @@ TradeItSDK.launcher.launchPortfolio(fromViewController: self)
 let linkedBroker = TradeItSDK.linkedBrokerManager.linkedBrokers.first
 let account = linkedBroker.accounts.first
 
-TradeItSDK.launcher.launchPortfolio(fromViewController: self, forLinkedBrokerAccount: account)
+TradeItSDK.launcher.launchPortfolio(
+    fromViewController: self,
+    forLinkedBrokerAccount: account
+)
 ```
 ### Launch Orders screen for an account
 ```swift
@@ -58,7 +61,10 @@ guard let account = TradeItSDK.linkedBrokerManager.linkedBrokers.first?.accounts
    return
 }
 
-TradeItSDK.launcher.launchOrders(fromViewController: self, forLinkedBrokerAccount: account)
+TradeItSDK.launcher.launchOrders(
+    fromViewController: self,
+    forLinkedBrokerAccount: account
+)
 ```
 ### Launch Transactions screen for an account
 ```swift
@@ -67,7 +73,10 @@ guard let account = TradeItSDK.linkedBrokerManager.linkedBrokers.first?.accounts
    return
 }
 
-TradeItSDK.launcher.launchTransactions(fromViewController: self, forLinkedBrokerAccount: account)
+TradeItSDK.launcher.launchTransactions(
+    fromViewController: self,
+    forLinkedBrokerAccount: account
+)
 ```
 ### Launch Trading screen
 #### Launch without a pre-configured order
