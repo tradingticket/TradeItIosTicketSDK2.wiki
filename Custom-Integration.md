@@ -177,7 +177,7 @@ class MyViewController: UIViewController, TradeItOAuthDelegate {
                 //     userToken
                 //     linkedBroker.brokerName
                 //     linkedBroker.brokerLongName
-                //     linkedBroker.accounts.map { return ($0.accountName, $0.accountNumber, $0.baseCurrency, $0.userCaDisableMargin) }
+                //     linkedBroker.accounts.map { return ($0.accountName, $0.accountNumber, $0.baseCurrency, $0.userCanDisableMargin) }
             },
             onSecurityQuestion: { (securityQuestion, answerSecurityQuestion, cancel) in
                 // handle security question
