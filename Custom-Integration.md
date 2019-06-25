@@ -176,7 +176,8 @@ class MyViewController: UIViewController, TradeItOAuthDelegate {
                 //     userId
                 //     userToken
                 //     linkedBroker.brokerName
-                //     linkedBroker.accounts.map { return ($0.accountNumber, $0.accountName) }
+                //     linkedBroker.brokerLongName
+                //     linkedBroker.accounts.map { return ($0.accountName, $0.accountNumber, $0.baseCurrency, $0.userCaDisableMargin) }
             },
             onSecurityQuestion: { (securityQuestion, answerSecurityQuestion, cancel) in
                 // handle security question
@@ -193,34 +194,28 @@ If you want you can also fetch and store account balances and positions after yo
 
 Then, later when the app is relaunched, you can sync/load from the remotely persisted data. The SDK loads locally persisted linked brokers from the device when it is configured so make sure any manual intervention is done *after* configuring the SDK via the call to `TradeItSDK.configure()`.
 
-If you are manually populating the entire list of linked brokers, then first clear any linked brokers that automatically get loaded from the local cache:
+Sync linked brokers/accounts from remotely persisted data:
 ```swift
-TradeItSDK.linkedBrokerManager.linkedBrokers = []
-```
-
-If you are syncing or adding new brokers, then you will need to iterate through the list and figure out which linked brokers or accounts are "new" and only add those (or remove them if they have been unlinked remotely).
-
-Adding linked brokers/accounts from remotely persisted data:
-```swift
-TradeItSDK.linkedBrokerManager.linkBroker(
-    userId: "userId", // persisted data
-    userToken: "userToken", // persisted data
-    broker: "broker",
-    onSuccess: { linkedBroker in
-        // Add accounts for linked broker
-        linkedBroker.accounts.append(
-            TradeItLinkedBrokerAccount.init(
-                linkedBroker: linkedBroker,
-                accountName: "accountName",
-                accountNumber: "accountNumber",
-                balance: nil, // balance info can be set here as an instance of TradeItAccountOverview
-                fxBalance: nil,
-                positions: [] // positions can be set here as a list of TradeItPortfolioPosition instances
+let remoteBrokersToSync = [
+            LinkedBrokerData( 
+                userId: "userId", // persisted data
+                userToken: "userToken", // persisted data
+                broker: "broker", // persisted data
+                brokerLongName: "broker long name", // persisted data
+                accounts: []
             )
+        ]
+        TradeItSDK.linkedBrokerManager.syncLocal(
+            withRemoteLinkedBrokers: remoteBrokersToSync,
+            onFailure: { errorResult in
+                print("=====> Failed to sync linked brokers manually: \(String(describing: errorResult.shortMessage)) - \(String(describing: errorResult.longMessages?.first))")
+            },
+            onFinished: {
+                print("=====> MANUALLY SYNC LINKED BROKERS!")
+                TradeItSDK.linkedBrokerManager.linkedBrokers.forEach {
+                    // do something
+                }
+                TradeItSDK.linkedBrokerManager.printLinkedBrokers()
+            }
         )
-    },
-    onFailure: { errorResult in
-        // handle failure
-    }
-)
 ```
