@@ -202,7 +202,14 @@ let remoteBrokersToSync = [
                 userToken: "userToken", // persisted data
                 broker: "broker", // persisted data
                 brokerLongName: "broker long name", // persisted data
-                accounts: []
+                accounts: [
+                   LinkedBrokerAccountData(
+                     name: "account name",  // persisted data
+                     number: "account number",  // persisted data
+                     baseCurrency: "USD",  // persisted data
+                     userCanDisableMargin: false // persisted data
+                   )
+                ]
             )
         ]
         TradeItSDK.linkedBrokerManager.syncLocal(
